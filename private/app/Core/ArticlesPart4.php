@@ -198,7 +198,7 @@ HTML,
             [
                 'slug' => 'jawai-leopard-sighting-chances', 'title' => 'Jawai leopard sighting chances', 'img' => 'leopard-stalking',
                 'intro' => 'How likely are you to see a leopard in Jawai, which season and time improve your odds, and how to set realistic expectations.',
-                'mt' => 'Jawai Leopard Sighting Chances: Best Time & How to Improve Odds',
+                'mt' => 'Jawai Leopard Sighting Chances: Best Time & Tips',
                 'md' => 'How likely is it to see a leopard in Jawai? Sightings are common but never guaranteed. Best season, time of day and tips to improve your odds.',
                 'body' => <<<'HTML'
 <p>It is the question everyone asks. The honest answer: your chances are good, but it can never be promised.</p>
@@ -224,7 +224,7 @@ HTML,
             [
                 'slug' => 'jawai-conservation-and-community', 'title' => 'Jawai conservation and the local community', 'img' => 'safari-guests',
                 'intro' => 'How people and leopards share Jawai, why the Rabari matter, and how responsible tourism helps conservation.',
-                'mt' => 'Jawai Conservation: Leopards, Rabari Community & Responsible Tourism',
+                'mt' => 'Jawai Conservation: Leopards, Rabari & Responsible Tourism',
                 'md' => 'Jawai conservation depends on the local Rabari community living alongside leopards. How responsible tourism supports both.',
                 'body' => <<<'HTML'
 <p>Jawai is unusual because leopards live so close to people. That coexistence is the reason the area matters for conservation.</p>

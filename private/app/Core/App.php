@@ -279,6 +279,22 @@ When should I book a Jawai safari? | For December, January and holiday weekends,
 
     /** 2.11.8: search titles aimed at "Jawai safari" (titles and descriptions only; page text is unchanged). */
     public const SEO_FIXES = [
+        // 2.18.0: article titles shortened to about 60 characters so Google does not cut them off.
+        ["Flights to Jawai: Nearest Airport (Udaipur, Jodhpur) & Drive Times", "Flights to Jawai: Nearest Airport & Drive Times"],
+        ["Rajasthan Road Trip with Jawai: Udaipur, Ranakpur, Jodhpur Route", "Rajasthan Road Trip with Jawai: Udaipur to Jodhpur Route"],
+        ["Jawai Leopard Sighting Chances: Best Time & How to Improve Odds", "Jawai Leopard Sighting Chances: Best Time & Tips"],
+        ["Jawai Conservation: Leopards, Rabari Community & Responsible Tourism", "Jawai Conservation: Leopards, Rabari & Responsible Tourism"],
+        ["Private Leopard Photo Safari in Rajasthan (Jawai) | Photography Tours", "Private Leopard Photo Safari in Rajasthan (Jawai)"],
+        ["Jawai in December & New Year: Weather, Crowds & Safari Planning", "Jawai in December & New Year: Weather, Crowds & Safari"],
+        ["Jawai Safari Booking Online: Dates, Timings & Price from {price}", "Jawai Safari Booking Online: Dates, Timings, from {price}"],
+        ["Private vs Shared Jawai Safari: Which 4x4 Gypsy Option Is Better?", "Private vs Shared Jawai Safari: Which 4x4 Option Is Better?"],
+        ["Jawai for Solo Travellers: Getting There, Safety & Shared Safaris", "Jawai for Solo Travellers: Getting There, Safety & Cost"],
+        ["Jawai Family Trip Itinerary: Safari Plan for Kids & Grandparents", "Jawai Family Trip Itinerary: Safari Plan for Kids & Elders"],
+        ["Jawai Safari Tips for Beginners: 10 Things to Know Before You Go", "Jawai Safari Tips for Beginners: 10 Things to Know"],
+        ["Jawai Winter Packing List: What to Wear on a Cold Morning Safari", "Jawai Winter Packing List: What to Wear on a Cold Safari"],
+        ["Jawai to Delhi & Mumbai: Return Journey by Flight, Train or Road", "Jawai to Delhi & Mumbai: Return by Flight, Train or Road"],
+        ["Jawai Birdwatching Checklist: Flamingos, Pelicans, Raptors & More", "Jawai Birdwatching Checklist: Flamingos, Pelicans & More"],
+        ["Jawai Leopard Behaviour: Resting, Hunting & Living Near Villages", "Jawai Leopard Behaviour: Resting, Hunting & Village Life"],
         ["Join expert local trackers for morning (6–9 AM) and evening (4–7 PM) Jawai leopard safaris in private open 4x4 gypsies across Bera's granite hills.", "Jawai leopard safari from {price} per jeep: morning (6–9 AM) and evening (4–7 PM) drives with expert local trackers in private open 4x4 gypsies in Bera."],
         ["Bera Leopard Safari Booking | Private & Shared 4x4", "Jawai Leopard Safari | Morning & Evening 4x4 in Bera"],
         ["Bera Leopard Safari Booking | Private 4x4 Gypsy", "Jawai Leopard Safari | Morning & Evening 4x4 in Bera"],

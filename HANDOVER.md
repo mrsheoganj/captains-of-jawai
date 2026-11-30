@@ -217,3 +217,7 @@ At the owner's request every team email (new enquiry, contact message, review al
 `App::safariOnlyUpgrade()` appends it once (marker `private/storage/.notify-also-v1`) to `notify_recipients` and, only if it is
 filled in, `contact_recipients`. After that it is an ordinary setting: edit or remove it in Settings → Email & SMTP and it will not be
 re-added. Guest auto-replies are not copied, and SMTP server settings are untouched.
+
+### Keywords (2.18.0)
+`SEO_KEYWORDS.md` maps every Jawai keyword (from the Search Console export plus common traveller questions) to the page that targets it, and lists
+the next article ideas. Article titles are kept near 60 characters; older long titles were shortened through `App::SEO_FIXES`.

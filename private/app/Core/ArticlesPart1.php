@@ -149,7 +149,7 @@ HTML,
             [
                 'slug' => 'flights-to-jawai', 'title' => 'Flights to Jawai: which airport to use', 'img' => 'lake-reflection',
                 'intro' => 'There is no airport at Jawai. Udaipur, Jodhpur and Ahmedabad are the airports travellers use, and each leads to a different drive.',
-                'mt' => 'Flights to Jawai: Nearest Airport (Udaipur, Jodhpur) & Drive Times',
+                'mt' => 'Flights to Jawai: Nearest Airport & Drive Times',
                 'md' => 'Nearest airports to Jawai: Udaipur (about 130 km), Jodhpur (about 175 km). Compare the options, drive times and how to connect to a safari.',
                 'body' => <<<'HTML'
 <p>Jawai has no airport of its own. You fly to a nearby city and finish the journey by road.</p>

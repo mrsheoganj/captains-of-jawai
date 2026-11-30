@@ -12,7 +12,7 @@ final class ArticlesPart6
             [
                 'slug' => 'jawai-safari-booking-online', 'title' => 'Jawai safari booking online', 'img' => 'safari-jeep',
                 'intro' => 'How to book a Jawai leopard safari online: pick a date, choose morning or evening, send the form or WhatsApp and get a reply.',
-                'mt' => 'Jawai Safari Booking Online: Dates, Timings & Price from {price}',
+                'mt' => 'Jawai Safari Booking Online: Dates, Timings, from {price}',
                 'md' => 'Book a Jawai leopard safari online: choose your date and morning or evening slot, send the form or WhatsApp. Safaris from {price} per jeep.',
                 'body' => <<<'HTML'
 <p>Booking a Jawai safari takes a few minutes. There is no online payment on this site: you send your plan and we confirm the details with you.</p>
@@ -41,7 +41,7 @@ HTML,
             [
                 'slug' => 'private-vs-shared-jawai-safari', 'title' => 'Private or shared Jawai safari?', 'img' => 'safari1',
                 'intro' => 'Private and shared 4x4 gypsy safaris both run in Jawai. How they differ and which suits your group.',
-                'mt' => 'Private vs Shared Jawai Safari: Which 4x4 Gypsy Option Is Better?',
+                'mt' => 'Private vs Shared Jawai Safari: Which 4x4 Option Is Better?',
                 'md' => 'Private vs shared Jawai safari: compare privacy, cost and flexibility of a private 4x4 gypsy and a shared jeep, and choose what suits your group.',
                 'body' => <<<'HTML'
 <p>You can go out in a jeep of your own, or share a jeep with other guests.</p>
@@ -157,7 +157,7 @@ HTML,
             [
                 'slug' => 'jawai-safari-for-solo-travellers', 'title' => 'Jawai for solo travellers', 'img' => 'leopard-basking',
                 'intro' => 'Travelling alone to Jawai: how to reach it, share a jeep, stay safe and make the most of a leopard safari.',
-                'mt' => 'Jawai for Solo Travellers: Getting There, Safety & Shared Safaris',
+                'mt' => 'Jawai for Solo Travellers: Getting There, Safety & Cost',
                 'md' => 'Visiting Jawai alone? Tips for solo travellers: getting there, shared safaris to split cost, staying safe and meeting other wildlife lovers.',
                 'body' => <<<'HTML'
 <p>Jawai is a calm, friendly place for solo travellers, especially in the cooler months.</p>

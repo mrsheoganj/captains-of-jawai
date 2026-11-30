@@ -385,7 +385,7 @@ final class SiteController
         if ($isArticle) {
             $schema[] = [
                 '@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $item['title'], 'description' => excerpt($item['meta_description'] ?: $item['intro'] ?: $item['body'], 300),
-                'inLanguage' => str_starts_with($slug, 'udaipur-se-') ? 'hi' : 'en',
+                'inLanguage' => preg_match('/\p{Devanagari}/u', (string) $item['title']) ? 'hi' : 'en',
                 'datePublished' => date('c', strtotime($item['created_at'] ?: 'now')), 'dateModified' => date('c', strtotime($item['updated_at'] ?: 'now')),
                 'author' => ['@type' => 'Organization', 'name' => setting('site_name')], 'publisher' => ['@id' => abs_url('/#organization')],
                 'mainEntityOfPage' => abs_url('/' . $slug . '/'), 'about' => ['@type' => 'Place', 'name' => 'Jawai, Pali district, Rajasthan'],

@@ -183,7 +183,7 @@ HTML,
             [
                 'slug' => 'jawai-road-trip-rajasthan', 'title' => 'Rajasthan road trip with Jawai', 'img' => 'safari-jeep',
                 'intro' => 'A route linking Udaipur, Ranakpur, Kumbhalgarh, Jawai and Jodhpur, with distances and an easy pace for each stop.',
-                'mt' => 'Rajasthan Road Trip with Jawai: Udaipur, Ranakpur, Jodhpur Route',
+                'mt' => 'Rajasthan Road Trip with Jawai: Udaipur to Jodhpur Route',
                 'md' => 'Plan a Rajasthan road trip with Jawai: Udaipur, Ranakpur, Kumbhalgarh, Jawai and Jodhpur. Distances, days needed and where the safari fits.',
                 'body' => <<<'HTML'
 <p>Jawai sits on a natural route between Udaipur and Jodhpur, so it slots into a classic Rajasthan road trip.</p>

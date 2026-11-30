@@ -134,7 +134,7 @@ HTML,
             [
                 'slug' => 'private-leopard-photo-safari-rajasthan', 'title' => 'Private leopard photo safari in Rajasthan', 'img' => 'leopard2',
                 'intro' => 'A private photography safari in Jawai gives you your own jeep, flexible timing and a guide who understands the light.',
-                'mt' => 'Private Leopard Photo Safari in Rajasthan (Jawai) | Photography Tours',
+                'mt' => 'Private Leopard Photo Safari in Rajasthan (Jawai)',
                 'md' => 'Private leopard photo safari in Rajasthan: your own jeep in Jawai, flexible stops, expert tracker and golden-hour light. How it works and what to bring.',
                 'body' => <<<'HTML'
 <p>For photographers, a private jeep makes a big difference. You decide how long to stay at a sighting and where to position for the light.</p>
@@ -217,7 +217,7 @@ HTML,
             [
                 'slug' => 'jawai-in-december', 'title' => 'Jawai in December and New Year', 'img' => 'granite-boulders',
                 'intro' => 'December in Jawai: cold mornings, clear days and a busy holiday season. How to plan a safari over Christmas and New Year.',
-                'mt' => 'Jawai in December & New Year: Weather, Crowds & Safari Planning',
+                'mt' => 'Jawai in December & New Year: Weather, Crowds & Safari',
                 'md' => 'Jawai in December and New Year: cold mornings, sunny days and busy dates. Weather, wildlife and how to book a leopard safari over the holidays.',
                 'body' => <<<'HTML'
 <p>December is peak season. The days are sunny and dry, the mornings are cold, and the area is at its busiest.</p>

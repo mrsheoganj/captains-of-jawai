@@ -93,7 +93,7 @@ HTML,
             [
                 'slug' => 'jawai-family-trip-itinerary', 'title' => 'Jawai family trip itinerary', 'img' => 'safari-guests',
                 'intro' => 'A relaxed family plan for Jawai with an evening safari, village time and rest, for children and grandparents.',
-                'mt' => 'Jawai Family Trip Itinerary: Safari Plan for Kids & Grandparents',
+                'mt' => 'Jawai Family Trip Itinerary: Safari Plan for Kids & Elders',
                 'md' => 'Jawai family trip itinerary: easy safari times, village visit, rest breaks and tips for kids and grandparents on a leopard safari in Rajasthan.',
                 'body' => <<<'HTML'
 <p>A safari is done from the jeep, so it suits most ages, with a gentle pace.</p>

@@ -12,7 +12,7 @@ final class ArticlesPart8
             [
                 'slug' => 'jawai-safari-tips-for-beginners', 'title' => 'Jawai safari tips for beginners', 'img' => 'safari-guests',
                 'intro' => 'Ten simple tips that make a first Jawai leopard safari better.',
-                'mt' => 'Jawai Safari Tips for Beginners: 10 Things to Know Before You Go',
+                'mt' => 'Jawai Safari Tips for Beginners: 10 Things to Know',
                 'md' => 'Jawai safari tips for beginners: book two safaris, dress in layers, stay quiet, bring binoculars and set realistic expectations. Ten simple tips.',
                 'body' => <<<'HTML'
 <ol>
@@ -73,7 +73,7 @@ HTML,
             [
                 'slug' => 'jawai-winter-packing-list', 'title' => 'Jawai winter packing list', 'img' => 'flamingo-flock',
                 'intro' => 'What to pack for Jawai from November to February: layers for cold dawns, light clothes for warm afternoons.',
-                'mt' => 'Jawai Winter Packing List: What to Wear on a Cold Morning Safari',
+                'mt' => 'Jawai Winter Packing List: What to Wear on a Cold Safari',
                 'md' => 'Jawai winter packing list: jacket, scarf, gloves, earth-tone layers, sunglasses, binoculars and camera gear for cold dawn leopard safaris.',
                 'body' => <<<'HTML'
 <h2>Clothing</h2>
@@ -190,7 +190,7 @@ HTML,
             [
                 'slug' => 'jawai-to-delhi-and-mumbai', 'title' => 'Jawai to Delhi and Mumbai: how to travel back', 'img' => 'landscape1',
                 'intro' => 'Going home to Delhi or Mumbai from Jawai: fly from Udaipur or Jodhpur, or take a train.',
-                'mt' => 'Jawai to Delhi & Mumbai: Return Journey by Flight, Train or Road',
+                'mt' => 'Jawai to Delhi & Mumbai: Return by Flight, Train or Road',
                 'md' => 'Jawai to Delhi (about 681 km) and Mumbai (about 794 km): the easy way home is a flight from Udaipur or Jodhpur, or a train from Falna.',
                 'body' => <<<'HTML'
 <p>Delhi is about 681 km and Mumbai about 794 km from Jawai by road. Most travellers fly or take a train.</p>
@@ -284,7 +284,7 @@ HTML,
             [
                 'slug' => 'jawai-birdwatching-checklist', 'title' => 'Jawai birdwatching checklist', 'img' => 'flamingo-flock',
                 'intro' => 'A birder\'s checklist for Jawai: water birds, raptors, owls and desert species, with tips for the dam.',
-                'mt' => 'Jawai Birdwatching Checklist: Flamingos, Pelicans, Raptors & More',
+                'mt' => 'Jawai Birdwatching Checklist: Flamingos, Pelicans & More',
                 'md' => 'Jawai birdwatching checklist: flamingos, pelicans, sarus crane, raptors and owls around the dam and hills, with best times and tips.',
                 'body' => <<<'HTML'
 <h2>Water birds</h2>
@@ -308,7 +308,7 @@ HTML,
             [
                 'slug' => 'jawai-leopard-behaviour', 'title' => 'Jawai leopard behaviour: what you will see', 'img' => 'leopard1',
                 'intro' => 'How leopards behave in Jawai: resting on rocks, hunting at dusk, and living near villages.',
-                'mt' => 'Jawai Leopard Behaviour: Resting, Hunting & Living Near Villages',
+                'mt' => 'Jawai Leopard Behaviour: Resting, Hunting & Village Life',
                 'md' => 'Jawai leopard behaviour: they rest on granite rocks by day, hunt at dawn and dusk, and live near villages. What you might see on safari.',
                 'body' => <<<'HTML'
 <h2>Typical behaviour</h2>

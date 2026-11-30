@@ -211,3 +211,9 @@ login and the current phone number (**+91 97993 68083**) and price (₹3,999). R
 Pages with kicker `Jawai travel guide` get an Article schema (datePublished/dateModified, image), a breadcrumb through
 `/jawai-travel-guides/`, and a "More Jawai guides" block built from the guides they already link to (`SiteController::page`).
 New articles go in `ArticlesPartN.php` (`slug`, `title`, `img`, `intro`, `mt`, `md`, `body`, `faq`) and are registered in `Articles::morePages()`.
+
+### Extra notification recipient (2.17.0)
+At the owner's request every team email (new enquiry, contact message, review alert) also goes to `solankibhavesh388@gmail.com`.
+`App::safariOnlyUpgrade()` appends it once (marker `private/storage/.notify-also-v1`) to `notify_recipients` and, only if it is
+filled in, `contact_recipients`. After that it is an ordinary setting: edit or remove it in Settings → Email & SMTP and it will not be
+re-added. Guest auto-replies are not copied, and SMTP server settings are untouched.

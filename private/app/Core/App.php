@@ -402,6 +402,23 @@ When should I book a Jawai safari? | For December, January and holiday weekends,
             }
             @file_put_contents(STORAGE_PATH . '/.price-3999-v1', date('c'));
         }
+        // 2.17.0: the owner asked for every team notification (enquiries, contact messages, review alerts) to also reach this
+        // address. Added once to the notification recipients; it can be edited or removed later in Settings → Email & SMTP.
+        // SMTP server settings are not touched, and guest auto-replies are not copied.
+        if (!is_file(STORAGE_PATH . '/.notify-also-v1')) {
+            $also = 'solankibhavesh388@gmail.com';
+            foreach (['notify_recipients', 'contact_recipients'] as $key) {
+                $cur = trim((string) DB::val('SELECT svalue FROM settings WHERE skey = ?', [$key]));
+                if ($key === 'contact_recipients' && $cur === '') {
+                    continue; // empty means "use the safari enquiry recipients", which already include it
+                }
+                $list = emails_list($cur);
+                if (!in_array($also, array_map('strtolower', $list), true)) {
+                    Settings::set($key, implode(', ', array_merge($list, [$also])));
+                }
+            }
+            @file_put_contents(STORAGE_PATH . '/.notify-also-v1', date('c'));
+        }
         // 2.13.1: "Write a review" link in the footer (added once; the owner can move or remove it in Navigation menus).
         if (!is_file(STORAGE_PATH . '/.footer-review-v1')) {
             if (!DB::val("SELECT id FROM menu_items WHERE url IN ('/review/', '/write-a-review/') AND location LIKE 'footer%'")) {

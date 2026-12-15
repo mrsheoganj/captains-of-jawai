@@ -221,3 +221,6 @@ re-added. Guest auto-replies are not copied, and SMTP server settings are untouc
 ### Keywords (2.18.0)
 `SEO_KEYWORDS.md` maps every Jawai keyword (from the Search Console export plus common traveller questions) to the page that targets it, and lists
 the next article ideas. Article titles are kept near 60 characters; older long titles were shortened through `App::SEO_FIXES`.
+
+### India and world coverage (2.19.0)
+`ArticlesPart11.php` adds 57 planning guides: one per Indian state/UT (`jawai-safari-from-<state>`), five regional roundups (north, south, east, west, north-east), and 20 countries (`jawai-safari-for-travellers-from-<country>`). Facts are limited to the verified distances from Bera and the visa pages are pointed to the official government source; no sighting claims. Total is now 207 articles (22 core + 185).

@@ -51,7 +51,7 @@ final class Articles
         return array_merge($core, $more, [self::hub($img, array_merge($core, $more))]);
     }
 
-    /** The 128 articles in ArticlesPart1..10 (routes, transport, temples, wildlife, seasons, planning). */
+    /** The 185 articles in ArticlesPart1..11 (routes, transport, temples, wildlife, seasons, planning). */
     private static function morePages(callable $img): array
     {
         $base = ['kicker' => 'Jawai travel guide', 'show_cta' => 1];
@@ -66,6 +66,7 @@ final class Articles
             [ArticlesPart8::rows(), []],
             [ArticlesPart9::rows(), []],
             [ArticlesPart10::rows(), []],
+            [ArticlesPart11::rows(), []],
         ];
         $out = [];
         foreach ($groups as [$rows, $sources]) {

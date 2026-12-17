@@ -11,7 +11,6 @@ View::share('bodyClass', 'page-plan');
       <div>
         <span class="kicker" data-anim="fade">Booking</span>
         <h1 class="display-2" data-anim="fade" style="--d:.2s">Book a Jawai safari</h1>
-        <?= View::partial('site/partials/price-strip') ?>
         <ul class="trust" data-anim="fade" style="--d:.5s">
           <?php foreach (Settings::lines('form_trust_points') as $t): ?><li><?= e($t) ?></li><?php endforeach; ?>
         </ul>

@@ -10,7 +10,6 @@ $track = 'M940 346 C943 345.0 950 343.2 960 340 C970 336.8 987 330.5 1000 327 C1
   <svg class="jm-scene" viewBox="0 0 2172 564" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A safari jeep driving over a sandy hill in Jawai, a leopard resting on a granite rock, the lake and the hills at sunset">
     <defs>
       <path id="jm-track" d="<?= $track ?>"/>
-      <clipPath id="jm-croc-clip"><rect x="-4" y="10" width="250" height="24"/></clipPath>
       <radialGradient id="jm-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFC56E" stop-opacity=".75"/><stop offset="1" stop-color="#FFC56E" stop-opacity="0"/></radialGradient>
     </defs>
     <g>
@@ -19,22 +18,6 @@ $track = 'M940 346 C943 345.0 950 343.2 960 340 C970 336.8 987 330.5 1000 327 C1
 
       <!-- warm glow breathing around the sun -->
       <circle cx="1830" cy="182" r="150" fill="url(#jm-glow)"><animate attributeName="opacity" values=".35;.8;.35" dur="6s" repeatCount="indefinite"/><animate attributeName="r" values="140;165;140" dur="6s" repeatCount="indefinite"/></circle>
-
-      <!-- a crocodile cruising in the dam water: only its back, snout and eyes show; it drifts slowly, blinks and leaves ripples -->
-      <g transform="translate(250 392)">
-        <animateTransform attributeName="transform" type="translate" values="250 392;350 400;250 392" dur="26s" repeatCount="indefinite"/>
-        <g class="jm-ripples" fill="none">
-          <ellipse cx="60" cy="14" rx="60" ry="5"><animate attributeName="rx" values="40;86" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0" dur="3.2s" repeatCount="indefinite"/></ellipse>
-          <ellipse cx="60" cy="14" rx="60" ry="5"><animate attributeName="rx" values="40;86" dur="3.2s" begin="-1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0" dur="3.2s" begin="-1.6s" repeatCount="indefinite"/></ellipse>
-        </g>
-        <g transform="scale(.8)">
-          <g clip-path="url(#jm-croc-clip)">
-            <path class="jm-croc" d="M0 30 C6 27 16 26 30 26 L40 24 C48 22 56 21 62 22 L66 18 L70 22 L76 17 L80 21 L86 16 L90 20 L96 16 L100 20 L106 17 L110 21 L116 18 L120 22 L126 20 L130 23 C150 25 175 27 200 30 C214 31 224 32 236 33 C224 35 210 35 196 35 C180 36 160 36 146 36 L144 42 L136 43 L138 36 C120 37 100 37 84 36 L82 42 L74 43 L76 36 C62 36 50 35 40 34 C30 34 18 34 8 33 C3 33 0 32 0 30 Z"/>
-          </g>
-          <circle class="jm-croc-eye" cx="44" cy="24" r="2.2"><animate attributeName="r" values="2.2;2.2;.4;2.2" keyTimes="0;.9;.95;1" dur="5s" repeatCount="indefinite"/></circle>
-          <path class="jm-croc-wake" d="M-6 31 q8 -4 16 0 t16 0"/>
-        </g>
-      </g>
 
       <!-- birds drifting across the sky -->
       <?php foreach ([[0, 120, 30, 1], [-11, 80, 36, .8], [-21, 150, 33, .9]] as [$b, $y, $dur, $s]): ?>

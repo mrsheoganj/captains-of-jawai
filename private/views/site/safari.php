@@ -7,7 +7,6 @@
     <?php endforeach; ?>
   </div>
 </div>
-<?= View::partial('site/partials/price-strip') ?>
 <div class="container safari-actions">
   <a class="btn btn-primary" href="/book-a-safari/?safari=<?= e(rawurlencode($item['title'])) ?>">Check availability</a>
   <?php if (whatsapp_link()): ?><a class="btn btn-outline" href="<?= e(whatsapp_link('Hello, I am interested in the ' . $item['title'] . '.')) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 16) ?> Ask on WhatsApp</a><?php endif; ?>

@@ -48,7 +48,7 @@ final class JawaiGuide
             [
                 'slug' => 'jawai', 'title' => 'Jawai, Rajasthan', 'kicker' => 'A guide to the leopard hills', 'image_id' => $img('jawai'), 'show_cta' => 1,
                 'intro' => 'Jawai is a stretch of granite hills, farmland and villages around the Jawai Dam in Pali district, Rajasthan. It is best known for leopards that live in the rocks, close to people.',
-                'meta_title' => 'Jawai Safari Guide: Leopards, Dam & Travel in Rajasthan',
+                'meta_title' => 'Jawai, Rajasthan: Leopards, Jawai Dam & Travel Guide',
                 'meta_description' => 'A guide to Jawai, Rajasthan: where it is, the Jawai Dam, leopards of the granite hills, birds, the Rabari herders, when to visit and how to get there.',
                 'body' => <<<'HTML'
 <p>Most people hear about Jawai because of its leopards. They live in the caves and cracks of the granite hills around the villages of Bera, Sena, Perwa and their neighbours, and on a good morning you can watch one sitting on a rock in the open sun. The rest of Jawai is just as interesting: a large reservoir built in the 1940s and 50s, winter birds on the water, crocodiles on the banks, and the Rabari herders who have shared these hills with leopards for a very long time.</p>

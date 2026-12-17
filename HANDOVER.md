@@ -227,9 +227,3 @@ the next article ideas. Article titles are kept near 60 characters; older long t
 
 ### More cities and occasions (2.20.0)
 `ArticlesPart12.php` adds 36 guides: 24 Indian cities (`jawai-leopard-safari-from-<city>`) and 12 occasion/special-need pages (birthday, anniversary, corporate offsite, school groups, friends, photographers, girls trip, first-timers, limited mobility, food, what not to bring, rain rescheduling). Total 243 articles (22 core + 221 in Parts 1-12). Facts unchanged: only the verified distances, timings and price; no sighting promises.
-
-### Prices, offer, timings, titles (2.21.0) - owner request
-- Prices now: morning ₹4,500 and evening ₹5,000 per jeep (Settings -> Enquiry Form: `price_morning`, `price_evening`; `price_from` = 4500 drives the "{price}" token in articles). One-time upgrade (`.price-4500-v1`) set them and added the prices to the Morning/Evening lines of `booking_types` when their price part was blank.
-- New partial `site/partials/price-strip.php` (home safaris section, /safaris/, safari pages, /book-a-safari/): "From ₹X per jeep", exact timings (`safari_timing_morning/evening`), meeting point (`meeting_point`, hidden while blank) and a festive offer banner (`offer_enabled/title/text/until`, hides itself after `offer_until`, default 2026-12-31). The offer text has NO discount figure; the owner should write the real terms in Settings.
-- Modern animation now has a crocodile cruising in the dam water (`jeep-journey.php`).
-- Titles start with "Jawai Safari" on the main pages; hero H1 is "Jawai Safari: Private Leopard Safaris" (changed once only if still the old default).

@@ -56,7 +56,7 @@ final class Seeder
                 'group_size' => 'Private open 4x4 gypsy, up to 6 guests', 'image_id' => $i('leopard1'), 'is_featured' => 1,
                 'highlights' => "Private open 4x4 gypsy with an experienced local tracker\nTracking by langur and peafowl alarm calls\nEngine-off observation at ethical distances\nBinoculars on board, beanbags for photographers\nHot tea or coffee served in the field",
                 'body' => '<h2>The anatomy of a tracking drive</h2><p>Long before sunrise, your Captain is already listening. In Jawai the leopards do not hide in dense forest. They rest on and inside the great granite domes, and the land itself tells you where they are. A langur barking from a ridge, a peacock\'s sharp alarm, fresh pugmarks in a sandy riverbed: each sign is read and weighed.</p><p>As the sun warms the rock, leopards often emerge onto ledges and cave mouths to bask. We position the vehicle quietly, switch off the engine and simply wait. Patience is the whole art.</p><h2>Ethical distance standards</h2><p>We never block an animal\'s path, never crowd a sighting and never use calls or bait. Engines are switched off during observation and we leave before the animal is disturbed. A leopard sighting is never guaranteed (any operator who promises one is misleading you), but the open granite terrain gives Jawai one of the highest daytime observation probabilities anywhere.</p><h2>What to bring</h2><ul><li>Neutral clothing: khaki, olive, stone. Warm layers for winter mornings (it can be 8–12°C at dawn).</li><li>A 100–400mm or 70–200mm lens for photographers; we carry beanbags.</li><li>Hat, sunscreen, and a scarf for dusty tracks.</li></ul>',
-                'meta_title' => 'Jawai Safari: Leopard Safari, Morning & Evening 4x4',
+                'meta_title' => 'Jawai Leopard Safari | Morning & Evening 4x4 in Bera',
                 'meta_description' => 'Jawai leopard safari from {price} per jeep: morning (6–9 AM) and evening (4–7 PM) drives with expert local trackers in private open 4x4 gypsies in Bera.',
             ],
             [
@@ -67,7 +67,7 @@ final class Seeder
                 'group_size' => 'Private open 4x4 gypsy, up to 6 guests', 'image_id' => $i('bird1'), 'is_featured' => 1,
                 'highlights' => "Greater flamingo, demoiselle crane and bar-headed goose (winter)\nMugger crocodiles basking on sandy shoals\nOsprey, eagles and falcons over the water\nSpotting scope and field guides on board",
                 'body' => '<h2>The largest reservoir in western Rajasthan</h2><p>Commissioned by Maharaja Umaid Singh of Jodhpur in 1946 and completed in 1957, Jawai Bandh is a lifeline for people and wildlife alike. Each winter it becomes a staging ground on the Central Asian Flyway.</p><h2>Key species</h2><ul><li>Greater and lesser flamingo</li><li>Demoiselle crane and bar-headed goose</li><li>Painted stork, Eurasian spoonbill, river tern</li><li>Osprey, steppe and tawny eagle, peregrine falcon</li><li>Mugger (marsh) crocodile</li></ul><h2>The experience</h2><p>We work the water\'s edge slowly with binoculars and a spotting scope, stopping where the light and birds are best. It pairs beautifully with an evening leopard drive on the same day.</p>',
-                'meta_title' => 'Jawai Safari: Dam Birdwatching & Crocodile Drive',
+                'meta_title' => 'Jawai Dam Bird Watching & Mugger Crocodile Safari',
                 'meta_description' => 'See mugger crocodiles and over 100 bird species, from greater flamingos to bar-headed geese and cranes, on a guided 4x4 wetland safari at Jawai Bandh.',
             ],
             [
@@ -78,7 +78,7 @@ final class Seeder
                 'group_size' => 'Exclusive to your party', 'image_id' => $i('safari1'), 'is_featured' => 1,
                 'highlights' => "Exclusive vehicle and senior Captain for your party\nFlexible start times and unhurried sightings\nOptional private sundowner on a granite crest\nIdeal for families, honeymooners and photographers",
                 'body' => '<h2>Exclusivity changes everything</h2><p>On a shared drive you follow the group. On a private expedition, the day bends around you: linger with a basking leopard for an hour, chase the best light for photographs, or pause for a picnic breakfast on the rocks.</p><h2>Who it is for</h2><p>Families with young children who need a gentler pace, couples celebrating something special, and serious photographers who want angles and patience a standard drive cannot offer.</p><h2>Add-ons</h2><ul><li>Private sundowner on a secluded granite summit</li><li>Jawai Bandh wetland drive on the same day</li></ul><p>We run safaris only. Hotels and transfers are not part of the service: tell us where you are staying and we will meet you there or at an agreed point.</p>',
-                'meta_title' => 'Jawai Safari: Private 4x4 Naturalist Expedition',
+                'meta_title' => 'Private 4x4 Safari in Jawai | Bespoke Naturalist Expedition',
                 'meta_description' => 'A fully private Jawai safari with your own vehicle and senior naturalist. Flexible timings, sundowners and unhurried leopard sightings.',
             ],
             [
@@ -89,7 +89,7 @@ final class Seeder
                 'group_size' => 'Max 3 photographers per vehicle', 'image_id' => $i('leopard2'), 'is_featured' => 0,
                 'highlights' => "Vehicle limited to 3 photographers for clear angles\nBeanbags and charging on board\nPositioning for backlight and rim light on granite\nEthics first: no baiting, no calls, no crowding",
                 'body' => '<h2>Light, patience and position</h2><p>The granite domes of Jawai create extraordinary photographic stages: a leopard silhouetted against a dawn sky, warm rim light on spotted fur, a cub peering from a cave mouth. Your Captain plans each drive around the sun as much as the animals.</p><h2>Recommended kit</h2><ul><li>Primary: 100–400mm, 150–600mm or a 500mm prime</li><li>Secondary: 24–70mm for environmental and landscape frames</li><li>Fast cards and spare batteries (charging available on board)</li></ul><p>Drone flying is not permitted around wildlife.</p>',
-                'meta_title' => 'Jawai Safari: Wildlife Photography on Granite',
+                'meta_title' => 'Jawai Wildlife Photography Safari | Leopards on Granite',
                 'meta_description' => 'Photography-focused leopard expeditions in Jawai: small groups, beanbag mounts and golden-hour positioning by expert trackers.',
             ],
         ];
@@ -103,7 +103,7 @@ final class Seeder
                 'title' => 'Masters of the Granite Sanctuary', 'slug' => 'about', 'kicker' => 'Our Story', 'image_id' => $i('safari1'), 'show_cta' => 1,
                 'intro' => 'We do not believe in mass-market safari convoys, frantic chases or noisy tourism.',
                 'body' => '<p>At Captains of Jawai, an expedition is a masterclass in reading nature: interpreting the sudden alarm call of a peacock echoing off the boulders, waiting patiently as the afternoon light turns granite into molten bronze, and watching a wild leopard emerge with regal stillness from her den.</p><h2>What we believe</h2><ul><li><strong>Mastery in the field.</strong> True tracking is an art of patience, acoustics, wind and animal behaviour.</li><li><strong>Reverent coexistence.</strong> We honour the bond between the leopards and the Rabari community.</li><li><strong>Uncompromising exclusivity.</strong> Small private groups, dedicated vehicles, no convoys.</li></ul><h2>How booking works</h2><ol><li>Send a safari request with your date, drive time and number of guests.</li><li>We reply personally, usually within 12 hours, with availability and the price.</li><li>You confirm directly with us. No online payments, no pressure.</li><li>We meet you at your stay or an agreed point in Jawai for the drive.</li></ol><p>We run safaris only. We do not book hotels or arrange transfers.</p>',
-                'meta_title' => 'Jawai Safari Team | About Captains of Jawai', 'meta_description' => 'Learn about Captains of Jawai: our master naturalists, Rabari heritage roots and strict commitment to ethical, low-impact wildlife exploration.',
+                'meta_title' => 'About Captains of Jawai | Masters of the Granite Sanctuary', 'meta_description' => 'Learn about Captains of Jawai: our master naturalists, Rabari heritage roots and strict commitment to ethical, low-impact wildlife exploration.',
             ],
             [
                 'title' => 'Rabari Pastoral Heritage', 'slug' => 'experiences/rabari-culture', 'kicker' => 'The Living Pact', 'image_id' => $i('landscape1'), 'show_cta' => 1,

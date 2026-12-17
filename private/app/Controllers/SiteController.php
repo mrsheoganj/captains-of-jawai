@@ -217,7 +217,7 @@ final class SiteController
         $items = DB::all('SELECT * FROM media WHERE in_gallery = 1 AND id <> ? ORDER BY sort_order, id DESC', [(int) setting('img_gallery')]); // the banner photo is not repeated below it
         $categories = array_values(array_unique(array_filter(array_column($items, 'gallery_category'))));
         return $this->show('gallery', compact('items', 'categories'), [
-            'title' => 'Jawai Safari Photos: Leopards & Landscapes',
+            'title' => 'Jawai Photo Gallery: Leopards & Landscapes',
             'description' => 'Photographs from the Jawai wilderness: leopards on granite, Jawai Bandh wetland birds, landscapes and safari life.',
             'breadcrumbs' => [['Gallery', '/gallery/']],
         ]);
@@ -245,7 +245,7 @@ final class SiteController
     {
         $page = DB::one("SELECT * FROM pages WHERE slug = 'about' AND status = 'published'");
         return $this->show('about', compact('page'), [
-            'title' => $page['meta_title'] ?? 'Jawai Safari Team | About Captains of Jawai',
+            'title' => $page['meta_title'] ?? 'About Captains of Jawai — Masters of the Granite Sanctuary',
             'description' => $page['meta_description'] ?? 'Our master naturalists, Rabari heritage roots and strict commitment to ethical, low-impact wildlife exploration in Jawai.',
             'breadcrumbs' => [['About', '/about/']],
             'image' => $page['image_id'] ?? null,
@@ -294,7 +294,7 @@ final class SiteController
     public function contact(): string
     {
         return $this->show('contact', [], [
-            'title' => 'Jawai Safari Contact & Enquiry | Captains of Jawai',
+            'title' => 'Contact Captains of Jawai',
             'description' => 'Contact Captains of Jawai by email, phone or WhatsApp to plan a private leopard safari in Jawai, Rajasthan.',
             'breadcrumbs' => [['Contact', '/contact/']],
             'schema' => [$this->orgSchema()],

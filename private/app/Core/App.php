@@ -418,6 +418,34 @@ When should I book a Jawai safari? | For December, January and holiday weekends,
             }
             @file_put_contents(STORAGE_PATH . '/.price-3999-v1', date('c'));
         }
+        // 2.22.0: the owner asked to undo the 2.21.0 changes (safari prices, offer banner, timings and "Jawai Safari" titles).
+        // The code is back to 2.20.0; this puts the saved settings and titles back once. The blogs are not touched.
+        if (!is_file(STORAGE_PATH . '/.revert-2210-v1')) {
+            Settings::set('price_from', '3999');
+            DB::q('DELETE FROM settings WHERE skey IN (?,?,?,?,?,?,?,?,?)', ['price_morning', 'price_evening', 'safari_timing_morning', 'safari_timing_evening', 'meeting_point', 'offer_enabled', 'offer_title', 'offer_text', 'offer_until']);
+            $types = (string) DB::val('SELECT svalue FROM settings WHERE skey = ?', ['booking_types']);
+            if (trim($types) !== '') {
+                Settings::set('booking_types', preg_replace('/ \| From ₹(?:4,500|5,000) per jeep/u', ' |', $types));
+            }
+            if (trim((string) DB::val('SELECT svalue FROM settings WHERE skey = ?', ['hero_title'])) === 'Jawai Safari: Private Leopard Safaris') {
+                Settings::set('hero_title', 'Private leopard safaris in Jawai');
+            }
+            foreach ([
+                ['Jawai Safari: Leopard Safari, Morning & Evening 4x4', 'Jawai Leopard Safari | Morning & Evening 4x4 in Bera'],
+                ['Jawai Safari: Dam Birdwatching & Crocodile Drive', 'Jawai Dam Bird Watching & Mugger Crocodile Safari'],
+                ['Jawai Safari: Private 4x4 Naturalist Expedition', 'Private 4x4 Safari in Jawai | Bespoke Naturalist Expedition'],
+                ['Jawai Safari: Wildlife Photography on Granite', 'Jawai Wildlife Photography Safari | Leopards on Granite'],
+            ] as [$from, $to]) {
+                DB::q('UPDATE safaris SET meta_title = ? WHERE meta_title = ?', [$to, $from]);
+            }
+            foreach ([
+                ['Jawai Safari Team | About Captains of Jawai', 'About Captains of Jawai | Masters of the Granite Sanctuary'],
+                ['Jawai Safari Guide: Leopards, Dam & Travel in Rajasthan', 'Jawai, Rajasthan: Leopards, Jawai Dam & Travel Guide'],
+            ] as [$from, $to]) {
+                DB::q('UPDATE pages SET meta_title = ? WHERE meta_title = ?', [$to, $from]);
+            }
+            @file_put_contents(STORAGE_PATH . '/.revert-2210-v1', date('c'));
+        }
         // 2.17.0: the owner asked for every team notification (enquiries, contact messages, review alerts) to also reach this
         // address. Added once to the notification recipients; it can be edited or removed later in Settings → Email & SMTP.
         // SMTP server settings are not touched, and guest auto-replies are not copied.

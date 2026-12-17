@@ -227,3 +227,6 @@ the next article ideas. Article titles are kept near 60 characters; older long t
 
 ### More cities and occasions (2.20.0)
 `ArticlesPart12.php` adds 36 guides: 24 Indian cities (`jawai-leopard-safari-from-<city>`) and 12 occasion/special-need pages (birthday, anniversary, corporate offsite, school groups, friends, photographers, girls trip, first-timers, limited mobility, food, what not to bring, rain rescheduling). Total 243 articles (22 core + 221 in Parts 1-12). Facts unchanged: only the verified distances, timings and price; no sighting promises.
+
+### 2.22.0 - 2.21.0 changes reverted (owner request)
+The safari prices (4500/5000), Christmas offer banner, timing/meeting-point settings, crocodile in the modern animation and the "Jawai Safari" title/H1 changes from 2.21.0 were undone: code back to the 2.20.0 state, and a one-time upgrade (`.revert-2210-v1`) restored price_from 3999, the booking-type lines, hero title and the changed meta titles. All blogs (Parts 1-12) are kept.

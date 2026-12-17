@@ -74,6 +74,7 @@ foreach (Settings::lines('stats') as $line) {
       </div>
       <a class="link-arrow reveal" href="/safaris/">All safaris</a>
     </div>
+    <?= View::partial('site/partials/price-strip') ?>
     <div class="grid grid-<?= count($safaris) === 4 || count($safaris) === 2 ? 2 : 3 ?>" data-stagger data-m-slider aria-label="Safaris">
       <?php foreach ($safaris as $s): ?><?= View::partial('site/partials/card-safari', ['s' => $s]) ?><?php endforeach; ?>
     </div>

@@ -279,6 +279,9 @@ When should I book a Jawai safari? | For December, January and holiday weekends,
 
     /** 2.11.8: search titles aimed at "Jawai safari" (titles and descriptions only; page text is unchanged). */
     public const SEO_FIXES = [
+        // 2.21.0: "Jawai Safari" first in the titles of the main pages.
+        ["About Captains of Jawai | Masters of the Granite Sanctuary", "Jawai Safari Team | About Captains of Jawai"],
+        ["Jawai, Rajasthan: Leopards, Jawai Dam & Travel Guide", "Jawai Safari Guide: Leopards, Dam & Travel in Rajasthan"],
         // 2.18.0: article titles shortened to about 60 characters so Google does not cut them off.
         ["Flights to Jawai: Nearest Airport (Udaipur, Jodhpur) & Drive Times", "Flights to Jawai: Nearest Airport & Drive Times"],
         ["Rajasthan Road Trip with Jawai: Udaipur, Ranakpur, Jodhpur Route", "Rajasthan Road Trip with Jawai: Udaipur to Jodhpur Route"],
@@ -417,6 +420,42 @@ When should I book a Jawai safari? | For December, January and holiday weekends,
                 Settings::set('price_from', '3999');
             }
             @file_put_contents(STORAGE_PATH . '/.price-3999-v1', date('c'));
+        }
+        // 2.21.0: the owner set the safari prices (morning ₹4,500, evening ₹5,000 per jeep), asked for "Jawai Safari" first in the
+        // titles and in the homepage H1, and for a Christmas offer. Done once; everything stays editable in Settings afterwards.
+        if (!is_file(STORAGE_PATH . '/.price-4500-v1')) {
+            Settings::set('price_from', '4500');
+            Settings::set('price_morning', '4500');
+            Settings::set('price_evening', '5000');
+            $types = (string) DB::val('SELECT svalue FROM settings WHERE skey = ?', ['booking_types']);
+            if (trim($types) !== '') {
+                $out = [];
+                foreach (preg_split('/\R/', $types) as $line) {
+                    $parts = array_map('trim', explode('|', $line, 3));
+                    $name = strtolower($parts[0] ?? '');
+                    if (count($parts) < 3 || $parts[2] === '') {
+                        if (str_starts_with($name, 'morning leopard safari')) {
+                            $line = $parts[0] . ' | ' . ($parts[1] ?? '') . ' | From ₹4,500 per jeep';
+                        } elseif (str_starts_with($name, 'evening leopard safari')) {
+                            $line = $parts[0] . ' | ' . ($parts[1] ?? '') . ' | From ₹5,000 per jeep';
+                        }
+                    }
+                    $out[] = $line;
+                }
+                Settings::set('booking_types', implode("\n", $out));
+            }
+            if (trim((string) DB::val('SELECT svalue FROM settings WHERE skey = ?', ['hero_title'])) === 'Private leopard safaris in Jawai') {
+                Settings::set('hero_title', 'Jawai Safari: Private Leopard Safaris');
+            }
+            foreach ([
+                ['Jawai Leopard Safari | Morning & Evening 4x4 in Bera', 'Jawai Safari: Leopard Safari, Morning & Evening 4x4'],
+                ['Jawai Dam Bird Watching & Mugger Crocodile Safari', 'Jawai Safari: Dam Birdwatching & Crocodile Drive'],
+                ['Private 4x4 Safari in Jawai | Bespoke Naturalist Expedition', 'Jawai Safari: Private 4x4 Naturalist Expedition'],
+                ['Jawai Wildlife Photography Safari | Leopards on Granite', 'Jawai Safari: Wildlife Photography on Granite'],
+            ] as [$from, $to]) {
+                DB::q('UPDATE safaris SET meta_title = ? WHERE meta_title = ?', [$to, $from]);
+            }
+            @file_put_contents(STORAGE_PATH . '/.price-4500-v1', date('c'));
         }
         // 2.17.0: the owner asked for every team notification (enquiries, contact messages, review alerts) to also reach this
         // address. Added once to the notification recipients; it can be edited or removed later in Settings → Email & SMTP.

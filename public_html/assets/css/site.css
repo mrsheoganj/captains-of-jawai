@@ -1484,6 +1484,9 @@ img, svg, video, iframe { max-width: 100%; }
 .jeep-modern .jm-scene { display: block; width: 100%; height: auto; aspect-ratio: 2172 / 564; }
 .jm-bird { fill: none; stroke: #2F241A; stroke-width: 3; stroke-linecap: round; }
 .jm-dust circle { fill: #EBC79A; }
+.jm-croc { fill: #4E5A33; stroke: #1F2414; stroke-width: 1.6; stroke-linejoin: round; }
+.jm-croc-eye { fill: #E8D27A; stroke: #2E3320; stroke-width: .8; }
+.jm-croc-wake, .jm-ripples ellipse { fill: none; stroke: #FFFFFF; stroke-width: 1.4; opacity: .55; }
 @media (max-width: 767px) { .jeep-modern .jm-scene { aspect-ratio: auto; height: 200px; } }
 /* Guest reviews */
 .reviews-home .stars, .review-mini .stars { color: #C8901E; letter-spacing: 3px; font-size: 1.15rem; margin-bottom: 14px; }
@@ -1500,3 +1503,20 @@ img, svg, video, iframe { max-width: 100%; }
 .star-input input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .star-input label:active { transform: scale(.9); }
 .form-card .check input[type=checkbox] { flex: none; width: 20px; height: 20px; min-height: 0; padding: 0; margin: 3px 0 0; border-radius: 4px; appearance: auto; -webkit-appearance: checkbox; box-shadow: none; }
+
+/* ---------------- Safari prices, timings, meeting point and festive offer (partials/price-strip) ---------------- */
+.price-strip { padding: 18px 0 8px; }
+.home .price-strip, #expeditions .price-strip { padding: 0 0 22px; }
+.price-strip .container { padding-left: 0; padding-right: 0; }
+.page-plan .price-strip { padding: 14px 0 6px; }
+.page-plan .price-strip .container { padding: 0; }
+.offer-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-bottom: 16px; padding: 14px 18px; border-radius: var(--radius-lg); background: linear-gradient(120deg, #7A1F1F, #B4532A); color: #fff; }
+.offer-banner p { flex: 1 1 260px; margin: 0; font-size: .98rem; color: #fff; }
+.offer-tag { padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, .18); font-family: var(--sans); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.offer-banner .btn { background: #fff; color: #7A1F1F; border-color: #fff; }
+.price-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.price-card { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.price-amount { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; color: var(--text); }
+.price-amount small { font-family: var(--sans); font-size: .78rem; font-weight: 500; letter-spacing: .04em; color: var(--muted, #6b6258); }
+.price-meta { display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; color: var(--muted, #6b6258); }
+.page-plan .price-card { background: rgba(255, 255, 255, .85); }

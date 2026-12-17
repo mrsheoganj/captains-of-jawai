@@ -224,3 +224,6 @@ the next article ideas. Article titles are kept near 60 characters; older long t
 
 ### India and world coverage (2.19.0)
 `ArticlesPart11.php` adds 57 planning guides: one per Indian state/UT (`jawai-safari-from-<state>`), five regional roundups (north, south, east, west, north-east), and 20 countries (`jawai-safari-for-travellers-from-<country>`). Facts are limited to the verified distances from Bera and the visa pages are pointed to the official government source; no sighting claims. Total is now 207 articles (22 core + 185).
+
+### More cities and occasions (2.20.0)
+`ArticlesPart12.php` adds 36 guides: 24 Indian cities (`jawai-leopard-safari-from-<city>`) and 12 occasion/special-need pages (birthday, anniversary, corporate offsite, school groups, friends, photographers, girls trip, first-timers, limited mobility, food, what not to bring, rain rescheduling). Total 243 articles (22 core + 221 in Parts 1-12). Facts unchanged: only the verified distances, timings and price; no sighting promises.

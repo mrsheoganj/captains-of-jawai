@@ -465,6 +465,11 @@ When should I book a Jawai safari? | For December, January and holiday weekends,
             }
             @file_put_contents(STORAGE_PATH . '/.notify-also-v1', date('c'));
         }
+        // 2.24.0: longer versions of the most searched guides, plus corrections (Ranakpur hours, no shared jeeps).
+        if (!is_file(STORAGE_PATH . '/.articles-more-v1')) {
+            ArticlesMore::apply();
+            @file_put_contents(STORAGE_PATH . '/.articles-more-v1', date('c'));
+        }
         // 2.23.0: safari cards still said "Private or shared"; the starting price replaces "confirmed when you enquire".
         if (!is_file(STORAGE_PATH . '/.enquiry-2230-v1')) {
             if (!Settings::bool('vehicle_shared_enabled')) {

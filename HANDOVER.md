@@ -240,3 +240,9 @@ The owner explicitly asked for these UI changes.
 - **Tracking:** taps on WhatsApp, call and email links go to `POST /api/click` → table `contact_clicks`, shown in `/pk-insights` with the forms sent.
 - **Speed:** the logo is served as WebP (`Media::webpUrl`); the uploaded PNG loaded about 1.4 MB on every page.
 - One-time upgrade `.enquiry-2230-v1`: "Private or shared" → "Private open" on safari cards (only while shared is off), and the old default price line in `booking_details`.
+
+### 2.24.0 - Longer versions of the 27 most searched guides, review request button
+- `ArticlesMore.php` holds extra sections and FAQs for 27 existing pages (routes, price, timings, seasons, stays, kids, temples, reserve). `apply()` adds them before the closing links, once (`.articles-more-v1`), keeping owner edits; new installs get them from `Articles::ensure()`.
+- `ArticlesMore::FIXES` corrects old text: Ranakpur admits non-worshipping visitors from about 12 noon (guides said morning), driving times now agree across pages, and pages no longer offer shared jeeps (`vehicle_shared_enabled` is off).
+- Sunrise/sunset table: calculated for Bera with PHP `date_sun_info`, mid-month, rounded.
+- CRM enquiry page: **Ask for a review** opens WhatsApp with a ready message and the `/write-a-review/` link. Use it only for guests who really came. Never write reviews on their behalf.

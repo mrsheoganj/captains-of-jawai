@@ -1000,11 +1000,16 @@ HTML,
         $i = fn (string $n) => $img[$n] ?? null;
         $now = now();
         $added = 0;
+        $new = [];
         foreach (self::pages($i) as $p) {
             if (!DB::val('SELECT id FROM pages WHERE slug = ?', [$p['slug']])) {
                 DB::insert('pages', $p + ['status' => 'published', 'created_at' => $now, 'updated_at' => $now]);
+                $new[] = $p['slug'];
                 $added++;
             }
+        }
+        if ($new) {
+            ArticlesMore::apply($new);
         }
         return $added;
     }

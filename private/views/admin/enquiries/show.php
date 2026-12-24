@@ -34,7 +34,8 @@ $details = array_filter([
       <div class="quick-actions">
         <?php if ($e['email']): ?><a class="btn btn-light" href="mailto:<?= e($e['email']) ?>?subject=<?= e(rawurlencode('Your Jawai safari: ' . $e['code'])) ?>&body=<?= e(rawurlencode("Dear $first,\n\n")) ?>"><?= icon('mail', 16) ?> Email</a><?php endif; ?>
         <?php if ($wa): ?><a class="btn btn-whatsapp" href="https://wa.me/<?= e($wa) ?>?text=<?= e(rawurlencode("Hello $first, this is " . (Auth::user()['name'] ?? '') . ' from ' . setting('site_name') . ' regarding your enquiry ' . $e['code'] . '.')) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 16) ?> WhatsApp</a>
-        <a class="btn btn-light" href="tel:<?= e(preg_replace('/[^\d+]/', '', $e['phone'])) ?>"><?= icon('phone', 16) ?> Call</a><?php endif; ?>
+        <a class="btn btn-light" href="tel:<?= e(preg_replace('/[^\d+]/', '', $e['phone'])) ?>"><?= icon('phone', 16) ?> Call</a>
+        <a class="btn btn-light" href="https://wa.me/<?= e($wa) ?>?text=<?= e(rawurlencode("Hello $first, thank you for coming on safari with " . setting('site_name') . "! Would you share a few honest words about your experience? It takes about a minute and helps other travellers: " . abs_url('/write-a-review/'))) ?>" target="_blank" rel="noopener"><?= icon('star', 16) ?> Ask for a review</a><?php endif; ?>
       </div>
       <dl class="dl">
         <?php foreach ($details as $k => $v): ?><dt><?= e($k) ?></dt><dd><?= $k === 'Email' ? '<a href="mailto:' . e($v) . '">' . e($v) . '</a>' : e($v) ?></dd><?php endforeach; ?>

@@ -91,9 +91,13 @@ jobs:
           PRIV: ${{ steps.find.outputs.priv }}
         run: |
           lftp -u "$FTP_USER,$FTP_PASSWORD" "$FTP_HOST" -e "
-            mirror -R --no-perms --parallel=4 --exclude-glob config.php --exclude storage/ private $PRIV;
+            mirror -R --no-perms --parallel=4 --exclude-glob config.php --exclude storage/ --exclude app/bootstrap.php private $PRIV;
             mirror -R --no-perms --parallel=4 --exclude uploads/ public_html public_html;
             bye"
+          # The version number goes last: the first visit after it changes updates the database, and by
+          # then every other file must be in place (PHP may also cache old files for a few seconds).
+          sleep 10
+          lftp -u "$FTP_USER,$FTP_PASSWORD" "$FTP_HOST" -e "put private/app/bootstrap.php -o $PRIV/app/bootstrap.php; bye"
           echo "Upload complete."
           # Confirm the server really holds this release.
           for f in app/bootstrap.php app/Core/App.php app/Core/Articles.php app/Core/ArticlesMore.php; do
@@ -114,7 +118,7 @@ jobs:
         run: |
           # The website imports photos in small batches, so call it until nothing is pending.
           for round in 1 2 3 4 5 6 7 8; do
-            for try in 1 2 3 4 5; do
+            for try in 1 2 3; do
               TOKEN=$(openssl rand -hex 32)
               printf '%s' "$TOKEN" > deploy-token
               lftp -u "$FTP_USER,$FTP_PASSWORD" "$FTP_HOST" -e "put deploy-token -o $PRIV/storage/deploy-token; bye"
@@ -128,6 +132,10 @@ jobs:
               cat hook.txt
               break
             done
+            if grep -q 'One moment, please' hook.txt; then
+              echo "::warning::The hosting's bot check blocked the update call. The files are uploaded and the website updates itself on the next normal visit (no backup or search engine ping this time)."
+              exit 0
+            fi
             grep -q 'Done\.' hook.txt || { echo "::error::The website did not finish the update (see output above)."; exit 1; }
             grep -q 'PHOTOS-PENDING' hook.txt || exit 0
           done

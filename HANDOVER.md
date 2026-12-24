@@ -246,3 +246,7 @@ The owner explicitly asked for these UI changes.
 - `ArticlesMore::FIXES` corrects old text: Ranakpur admits non-worshipping visitors from about 12 noon (guides said morning), driving times now agree across pages, and pages no longer offer shared jeeps (`vehicle_shared_enabled` is off).
 - Sunrise/sunset table: calculated for Bera with PHP `date_sun_info`, mid-month, rounded.
 - CRM enquiry page: **Ask for a review** opens WhatsApp with a ready message and the `/write-a-review/` link. Use it only for guests who really came. Never write reviews on their behalf.
+
+### 2.24.1 - Deploy order fix
+- 2.24.0 was marked as installed without its content: `bootstrap.php` (version number) reached the server before the other files, a visitor triggered the upgrade in between, and the hosting's bot check blocked the `/_deploy` call that normally repeats it. The workflow now uploads `bootstrap.php` last, compares key files on the server, retries `/_deploy`, and finishes with a warning if only the bot check is in the way (the next normal visit updates the site).
+- If content from a release is missing but the files are right, bump `APP_VERSION` and deploy again.

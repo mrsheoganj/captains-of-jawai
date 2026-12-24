@@ -95,6 +95,13 @@ jobs:
             mirror -R --no-perms --parallel=4 --exclude uploads/ public_html public_html;
             bye"
           echo "Upload complete."
+          # Confirm the server really holds this release.
+          for f in app/bootstrap.php app/Core/App.php app/Core/Articles.php app/Core/ArticlesMore.php; do
+            rm -f check.php
+            lftp -u "$FTP_USER,$FTP_PASSWORD" "$FTP_HOST" -e "get $PRIV/$f -o check.php; bye" || true
+            if cmp -s "private/$f" check.php; then echo "same      $f"; else echo "::warning::DIFFERENT on the server: $f"; fi
+          done
+          rm -f check.php
 
       - name: Update the database, text, photos and contact numbers
         if: ${{ !inputs.dry_run }}
@@ -107,18 +114,37 @@ jobs:
         run: |
           # The website imports photos in small batches, so call it until nothing is pending.
           for round in 1 2 3 4 5 6 7 8; do
-            TOKEN=$(openssl rand -hex 32)
-            printf '%s' "$TOKEN" > deploy-token
-            lftp -u "$FTP_USER,$FTP_PASSWORD" "$FTP_HOST" -e "put deploy-token -o $PRIV/storage/deploy-token; bye"
-            rm -f deploy-token
-            echo "--- round $round"
-            curl -sS --max-time 900 -X POST "$SITE/_deploy" -H "X-Deploy-Token: $TOKEN" \
-              --data-urlencode "backup=$([ $round = 1 ] && echo 1 || echo 0)" --data-urlencode "refresh_text=$REFRESH" --data-urlencode "import_photos=$PHOTOS" \
-              --data-urlencode "phone=$PHONE" --data-urlencode "whatsapp=$WHATSAPP" | tee hook.txt
+            for try in 1 2 3 4 5; do
+              TOKEN=$(openssl rand -hex 32)
+              printf '%s' "$TOKEN" > deploy-token
+              lftp -u "$FTP_USER,$FTP_PASSWORD" "$FTP_HOST" -e "put deploy-token -o $PRIV/storage/deploy-token; bye"
+              rm -f deploy-token
+              echo "--- round $round, try $try"
+              curl -sS --max-time 900 -X POST "$SITE/_deploy" -H "X-Deploy-Token: $TOKEN" \
+                --data-urlencode "backup=$([ $round = 1 ] && echo 1 || echo 0)" --data-urlencode "refresh_text=$REFRESH" --data-urlencode "import_photos=$PHOTOS" \
+                --data-urlencode "phone=$PHONE" --data-urlencode "whatsapp=$WHATSAPP" > hook.txt || true
+              # The hosting sometimes answers with its own "One moment, please" page; wait and ask again.
+              if grep -q 'One moment, please' hook.txt; then echo "The hosting's bot check answered instead of the website."; sleep 45; continue; fi
+              cat hook.txt
+              break
+            done
             grep -q 'Done\.' hook.txt || { echo "::error::The website did not finish the update (see output above)."; exit 1; }
             grep -q 'PHOTOS-PENDING' hook.txt || exit 0
           done
           echo "::warning::Some photos are still waiting to be imported; run the deploy again to finish."
+
+      - name: If the update failed, show why
+        if: ${{ failure() && steps.find.outputs.priv != '' }}
+        env:
+          PRIV: ${{ steps.find.outputs.priv }}
+        run: |
+          # Public log: print only the updater's own error lines, nothing else from the server log.
+          for f in public_html/error_log $PRIV/storage/logs/php-error.log $PRIV/storage/logs/error.log; do
+            rm -f server.log
+            lftp -u "$FTP_USER,$FTP_PASSWORD" "$FTP_HOST" -e "get $f -o server.log; bye" >/dev/null 2>&1 || true
+            if [ -f server.log ]; then echo "$f:"; grep -a 'Auto-migration failed' server.log | tail -3 | cut -c1-300 || true; fi
+          done
+          rm -f server.log
 
       - name: Check the live site
         if: ${{ !inputs.dry_run }}

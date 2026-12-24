@@ -14,14 +14,14 @@ $change = static function (int $now, int $was): string {
     return ($p > 0 ? '+' : '') . $p . '%';
 };
 $every = count($series) > 12 ? (int) ceil(count($series) / 8) : 1;
-$list = static function (string $title, array $items, string $empty = 'No visits yet') {
+$list = static function (string $title, array $items, string $empty = 'No visits yet', string $unit = 'Views') {
     $big = max(1, ...array_column($items ?: [['views' => 1]], 'views'));
     ob_start(); ?>
     <section class="card">
       <h2><?= e($title) ?></h2>
       <?php if (!$items): ?><p class="muted"><?= e($empty) ?></p><?php else: ?>
       <table class="rank">
-        <thead><tr><th></th><th>Views</th><th>People</th></tr></thead>
+        <thead><tr><th></th><th><?= e($unit) ?></th><th>People</th></tr></thead>
         <tbody>
         <?php foreach ($items as $name => $v): ?>
           <tr><td><div class="rank-name"><span class="rank-bar" style="width:<?= round($v['views'] / $big * 100, 1) ?>%"></span><span><?= e((string) $name) ?></span></div></td><td><?= number_format($v['views']) ?></td><td><?= number_format($v['people']) ?></td></tr>
@@ -137,6 +137,10 @@ $list = static function (string $title, array $items, string $empty = 'No visits
     </div>
   </section>
 
+  <div class="grid2">
+    <?= $list('Enquiries and contact taps', $contacts, 'Nothing yet', 'Times') ?>
+    <?= $list('Pages where people tapped WhatsApp, call or email', $contactPages, 'No taps yet', 'Times') ?>
+  </div>
   <div class="grid2">
     <?= $list('Most visited pages', $pages) ?>
     <?= $list('Where visitors came from', $sources) ?>

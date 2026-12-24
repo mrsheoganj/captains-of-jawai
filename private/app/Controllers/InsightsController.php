@@ -88,7 +88,18 @@ final class InsightsController
             return $out;
         };
 
+        // What visitors did to get in touch: forms sent, WhatsApp / call / email taps, and the pages they did it on.
+        $contacts = ['Booking forms sent' => ['views' => 0, 'people' => 0], 'Questions sent' => ['views' => 0, 'people' => 0]];
+        foreach (DB::all("SELECT type, COUNT(*) AS n, COUNT(DISTINCT ip) AS p FROM enquiries WHERE created_at >= ? AND code NOT LIKE 'DEMO-%' GROUP BY type", [$since]) as $r) {
+            $contacts[$r['type'] === 'journey' ? 'Booking forms sent' : 'Questions sent'] = ['views' => (int) $r['n'], 'people' => (int) $r['p']];
+        }
+        $clicks = DB::all('SELECT kind, path, visitor FROM contact_clicks WHERE created_at >= ?', [$since]);
+        $names = ['whatsapp' => 'WhatsApp taps', 'call' => 'Call taps', 'email' => 'Email taps'];
+        $contacts += $tally($clicks, fn ($r) => $names[$r['kind']] ?? $r['kind']);
+
         return View::render('site/insights', [
+            'contacts' => $contacts,
+            'contactPages' => array_slice($tally($clicks, fn ($r) => (string) $r['path']), 0, 12, true),
             'range' => $range,
             'rangeLabel' => $label,
             'ranges' => array_map(fn ($r) => $r[0], self::RANGES),

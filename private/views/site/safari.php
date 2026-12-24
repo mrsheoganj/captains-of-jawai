@@ -8,9 +8,9 @@
   </div>
 </div>
 <div class="container safari-actions">
-  <a class="btn btn-primary" href="/book-a-safari/?safari=<?= e(rawurlencode($item['title'])) ?>">Check availability</a>
+  <a class="btn btn-primary" href="#enquire">Check availability</a>
   <?php if (whatsapp_link()): ?><a class="btn btn-outline" href="<?= e(whatsapp_link('Hello, I am interested in the ' . $item['title'] . '.')) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 16) ?> Ask on WhatsApp</a><?php endif; ?>
-  <span class="safari-actions-note">Reply usually within 12 hours · nothing charged online</span>
+  <span class="safari-actions-note"><?php if ($from = \App\Controllers\SiteController::price()): ?><strong>From <?= e($from) ?> per jeep</strong> · <?php endif; ?>Reply usually within 12 hours · nothing charged online</span>
 </div>
 <section class="section">
   <div class="container detail-grid">
@@ -27,7 +27,7 @@
       <?php endif; ?>
       <?php
       $know = [];
-      foreach (\App\Core\Settings::lines('booking_details') as $line) {
+      foreach (\App\Controllers\SiteController::withPriceLines(\App\Core\Settings::lines('booking_details')) as $line) {
           [$k, $v] = array_pad(array_map('trim', explode('|', $line, 2)), 2, '');
           if ($v !== '' && in_array(strtolower($k), ['vehicle', 'price', 'payment', 'not included'], true)) {
               $know[] = [$k, $v];
@@ -41,10 +41,7 @@
       </div>
       <?php endif; ?>
       <div class="aside-card aside-cta">
-        <h3>Ask about this safari</h3>
-        <p>Send us your dates and we will reply, usually within 12 hours. No payment is taken online.</p>
-        <a class="btn btn-primary btn-block" href="/book-a-safari/?safari=<?= e(rawurlencode($item['title'])) ?>">Enquire about dates</a>
-        <?php if (whatsapp_link()): ?><a class="btn btn-outline btn-block" href="<?= e(whatsapp_link('Hello, I am interested in the ' . $item['title'] . '.')) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 16) ?> Ask on WhatsApp</a><?php endif; ?>
+        <?= View::partial('site/partials/quick-enquiry', ['safari' => $item['title'], 'heading' => 'Ask about this safari']) ?>
       </div>
     </aside>
   </div>

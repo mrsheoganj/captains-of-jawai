@@ -29,15 +29,13 @@ $topics = ['Leopard sightings', 'Best time to visit', 'Prices and availability',
       <label class="field"><span>Your question *</span><textarea name="message" rows="4" required placeholder="e.g. Is December a good month for leopards? How early do we leave?"></textarea></label>
       <label class="field"><span>Full name *</span><input type="text" name="full_name" required autocomplete="name"></label>
       <div class="field-row">
-        <label class="field"><span>Email *</span><input type="email" name="email" required autocomplete="email"></label>
-        <label class="field"><span>Phone / WhatsApp (optional)</span><input type="tel" name="phone" autocomplete="tel" placeholder="+91"></label>
+        <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email"></label>
+        <label class="field"><span>or Phone / WhatsApp</span><input type="tel" name="phone" autocomplete="tel" placeholder="+91"></label>
       </div>
       <div class="form-error" data-form-error hidden></div>
       <button class="btn btn-primary btn-lg btn-block" type="submit"><span>Send question</span></button>
       <p class="form-note"><?= e(setting('privacy_note')) ?> <a href="/privacy-policy/">Privacy policy</a>.</p>
     </form>
-    <div class="form-success" data-form-success hidden>
-      <h3></h3><p></p><p class="mono" data-code></p>
-    </div>
+    <?= View::partial('site/partials/form-success') ?>
   </div>
 </div>

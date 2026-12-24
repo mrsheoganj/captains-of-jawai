@@ -28,6 +28,10 @@
       </ul>
     </div>
     <?php endif; ?>
+
+    <?php if (!empty($isArticle) || explode('/', (string) $item['slug'])[0] === 'jawai'): ?>
+    <?= View::partial('site/partials/quick-enquiry') ?>
+    <?php endif; ?>
   </div>
 </section>
 

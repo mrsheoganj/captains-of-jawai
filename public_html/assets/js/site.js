@@ -334,12 +334,28 @@
     link.addEventListener('click', (e) => { e.preventDefault(); wa.click(); window.open(wa.href, '_blank', 'noopener'); });
     box.append(' ', link);
   }
+  const send = (form) => fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' });
+  const waUrl = (num, lines) => 'https://wa.me/' + num + '?text=' + encodeURIComponent(lines.join('\n'));
+  // After sending: one tap opens WhatsApp with the reference and the same details.
+  function continueOnWhatsApp(form, ok, code) {
+    const a = $('[data-wa-after]', ok); const num = document.body.dataset.wa;
+    if (!a || !num) return;
+    const val = (n) => { const el = form.querySelector('[name="' + n + '"]:checked') || form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
+    const lines = ['Hello Captains of Jawai, I just sent an enquiry on your website.', 'Reference: ' + code];
+    [['Name', 'full_name'], ['Safari', 'booking_type'], ['Date', 'travel_date'], ['Guests', 'adults']].forEach(([l, n]) => { if (val(n)) lines.push(l + ': ' + val(n)); });
+    a.href = waUrl(num, lines);
+  }
   async function submitForm(form, onFieldError) {
     clearErrors(form);
     const btn = $('[type=submit]', form);
     setBusy(btn, true);
     try {
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' });
+      let res = await send(form);
+      if (res.status === 419) { // page was open longer than the session: get a fresh token and send once more
+        const t = await fetch('/api/token', { headers: { Accept: 'application/json' }, credentials: 'same-origin', cache: 'no-store' }).then((r) => r.json()).catch(() => null);
+        const field = $('[name=_token]', form);
+        if (t && t.token && field) { field.value = t.token; res = await send(form); }
+      }
       const data = await res.json().catch(() => ({ success: false, message: 'Unexpected response. Please try again.' }));
       if (data.success) {
         const ok = $('[data-form-success]', form.parentElement);
@@ -348,6 +364,7 @@
           $('h2, h3', ok).textContent = data.title || 'Thank you';
           $('p', ok).textContent = data.message || '';
           const code = $('[data-code]', ok); if (code && data.code) code.textContent = 'Reference ' + data.code;
+          continueOnWhatsApp(form, ok, data.code || '');
           ok.hidden = false;
           ok.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
         }
@@ -370,13 +387,25 @@
   $$('[data-wa-book]').forEach((a) => a.addEventListener('click', () => {
     const f = a.closest('form'); if (!f) return;
     const val = (n) => { const el = f.querySelector('[name="' + n + '"]:checked') || f.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
-    const lines = ['Hello Captains of Jawai, I would like to book a safari.', 'Safari: ' + val('booking_type'), 'Vehicle: ' + val('vehicle')];
+    const lines = ['Hello Captains of Jawai, I would like to book a safari.', 'Safari: ' + val('booking_type')];
+    if (val('vehicle')) lines.push('Vehicle: ' + val('vehicle'));
     if (val('travel_date')) lines.push('Date: ' + val('travel_date'));
     lines.push('Guests: ' + val('adults'));
     if (val('full_name')) lines.push('Name: ' + val('full_name'));
     if (val('message')) lines.push('Note: ' + val('message'));
     a.href = 'https://wa.me/' + a.dataset.waBook + '?text=' + encodeURIComponent(lines.join('\n'));
   }));
+
+  /* ---------------- Count taps on WhatsApp, call and email links (shown in /pk-insights) ---------------- */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const kind = /^https:\/\/wa\.me\//.test(a.href) ? 'whatsapp' : a.protocol === 'tel:' ? 'call' : a.protocol === 'mailto:' ? 'email' : '';
+    if (!kind) return;
+    const data = new FormData(); data.append('kind', kind); data.append('path', location.pathname);
+    if (navigator.sendBeacon) navigator.sendBeacon('/api/click', data);
+    if (window.gtag) window.gtag('event', 'contact_click', { method: kind });
+  });
 
   /* ---------------- Book / Ask tabs ---------------- */
   $$('[data-tabs]').forEach((box) => {

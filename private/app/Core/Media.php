@@ -67,6 +67,14 @@ final class Media
         return $fallback;
     }
 
+    /** Like url(), but the much smaller WebP copy when there is one (logos: a transparent PNG can be 1 MB). */
+    public static function webpUrl(int|array|null $media, string $size = 'lg'): string
+    {
+        $url = self::url($media, $size);
+        $webp = (string) preg_replace('/\.(png|jpg)$/', '.webp', $url);
+        return $webp !== $url && is_file(PUBLIC_PATH . $webp) ? $webp : $url;
+    }
+
     public static function picture(int|array|null $media, string $alt = '', array $attrs = [], string $fallback = 'leopard1'): string
     {
         $m = self::resolve($media);

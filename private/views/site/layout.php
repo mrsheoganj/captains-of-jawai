@@ -73,11 +73,11 @@ foreach ($schema as $s): ?>
 <?php endif; ?>
 <?= setting('head_code') ?>
 </head>
-<body class="<?= e($bodyClass) ?>">
+<body class="<?= e($bodyClass) ?>" data-wa="<?= e(preg_replace('/\D+/', '', (string) setting('whatsapp_number'))) ?>">
 <div class="preloader" data-preloader aria-hidden="true">
   <div class="preloader-inner">
     <span class="preloader-ring"></span>
-    <img class="<?= $logoId && \App\Core\Settings::bool('logo_dark_badge') ? 'brand-badge' : '' ?>" src="<?= e(brand_logo_url('md')) ?>" alt="">
+    <img class="<?= $logoId && \App\Core\Settings::bool('logo_dark_badge') ? 'brand-badge' : '' ?>" src="<?= e(brand_logo_url()) ?>" alt="">
   </div>
   <span class="preloader-text">Captains of Jawai</span>
 </div>

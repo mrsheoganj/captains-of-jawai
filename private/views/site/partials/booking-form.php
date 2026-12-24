@@ -72,19 +72,17 @@ $uid = 'bk' . substr(md5((string) ($id ?? 'form')), 0, 4);
   <p class="bk-label">3. Your details</p>
   <label class="field"><span>Full name *</span><input type="text" name="full_name" required autocomplete="name"></label>
   <div class="field-row">
-    <label class="field"><span>Phone / WhatsApp *</span><input type="tel" name="phone" required autocomplete="tel" placeholder="+91"></label>
-    <label class="field"><span>Email *</span><input type="email" name="email" required autocomplete="email"></label>
+    <label class="field"><span>Phone / WhatsApp *</span><input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+91"></label>
+    <label class="field"><span>Email (optional)</span><input type="email" name="email" autocomplete="email"></label>
   </div>
   <label class="field"><span>Anything else? (optional)</span><input type="text" name="message" placeholder="Where you are staying, children's ages, camera gear…"></label>
 
   <div class="form-error" data-form-error hidden></div>
-  <p class="bk-assure"><?= icon('clock', 15) ?> <span>This sends a booking <strong>request</strong>. We reply personally, usually within 12 hours, with availability and the price. Nothing is booked or charged until you confirm.</span></p>
+  <p class="bk-assure"><?= icon('clock', 15) ?> <span><?php if ($from = \App\Controllers\SiteController::price()): ?>Safaris start <strong>from <?= e($from) ?> per jeep</strong>. <?php endif; ?>This sends a booking <strong>request</strong>. We reply personally, usually within 12 hours, with availability and the exact price. Nothing is booked or charged until you confirm.</span></p>
   <button class="btn btn-primary btn-lg btn-block" type="submit"><span>Request booking</span></button>
   <?php if ($waNum = preg_replace('/\D+/', '', (string) setting('whatsapp_number'))): ?>
   <a class="btn btn-whatsapp btn-block" href="https://wa.me/<?= e($waNum) ?>" target="_blank" rel="noopener" data-wa-book="<?= e($waNum) ?>"><?= icon('whatsapp', 18) ?> Or book on WhatsApp</a>
   <?php endif; ?>
   <p class="form-note"><?= e(setting('form_scope_note')) ?> <?= e(setting('privacy_note')) ?> <a href="/privacy-policy/">Privacy policy</a>.</p>
 </form>
-<div class="form-success" data-form-success hidden>
-  <h3></h3><p></p><p class="mono" data-code></p>
-</div>
+<?= View::partial('site/partials/form-success') ?>

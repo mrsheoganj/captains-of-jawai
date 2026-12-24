@@ -48,6 +48,34 @@ final class Insights
         });
     }
 
+    /** Log one tap on a contact link: 'whatsapp', 'call' or 'email'. Same privacy rules as page views. */
+    public static function click(string $kind, string $path): void
+    {
+        $ua = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
+        $site = (string) ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'same-origin');
+        if (!in_array($kind, ['whatsapp', 'call', 'email'], true) || $site !== 'same-origin' || !str_starts_with($path, '/')
+            || self::isBot($ua) || Auth::check() || Session::get('insights_ok')) {
+            return;
+        }
+        try {
+            $ip = client_ip();
+            $recent = (int) DB::val('SELECT COUNT(*) FROM contact_clicks WHERE ip = ? AND created_at > ?', [$ip, date('Y-m-d H:i:s', time() - 3600)]);
+            if ($recent >= 30) {
+                return;
+            }
+            DB::insert('contact_clicks', [
+                'created_at' => now(), 'ip' => $ip,
+                'visitor' => substr(hash('sha256', $ip . '|' . $ua . '|' . date('Y-m-d') . '|' . (string) Config::get('app_key', '')), 0, 16),
+                'kind' => $kind, 'path' => mb_substr($path, 0, 250),
+            ]);
+            if (random_int(1, 100) === 1) {
+                DB::delete('contact_clicks', 'created_at < ?', [date('Y-m-d H:i:s', time() - self::RETAIN_DAYS * 86400)]);
+            }
+        } catch (\Throwable $e) {
+            error_log('Contact click log: ' . $e->getMessage());
+        }
+    }
+
     public static function isBot(string $ua): bool
     {
         return $ua === '' || (bool) preg_match('/bot|crawl|spider|slurp|facebookexternalhit|preview|headless|lighthouse|pingdom|uptime|monitor|curl|wget|python|java\/|go-http|okhttp|axios|scrapy|semrush|ahrefs|mj12|bytespider|petal/i', $ua);

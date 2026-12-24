@@ -91,7 +91,7 @@ final class EnquiryController extends BaseController
         $notes = DB::all('SELECT n.*, u.name AS user_name FROM enquiry_notes n LEFT JOIN users u ON u.id = n.user_id WHERE n.enquiry_id = ? ORDER BY n.id DESC', [$e['id']]);
         $history = DB::all("SELECT a.*, u.name AS user_name FROM audit_log a LEFT JOIN users u ON u.id = a.user_id WHERE a.entity = 'enquiries' AND a.entity_id = ? ORDER BY a.id DESC LIMIT 30", [$e['id']]);
         $users = DB::all("SELECT id, name FROM users WHERE is_active = 1 AND role IN ('super_admin', 'manager', 'sales') ORDER BY name");
-        $others = DB::all('SELECT id, code, created_at, status FROM enquiries WHERE email = ? AND id <> ? ORDER BY id DESC LIMIT 5', [$e['email'], $e['id']]);
+        $others = DB::all('SELECT id, code, created_at, status FROM enquiries WHERE ((email <> ? AND email = ?) OR (phone <> ? AND phone = ?)) AND id <> ? ORDER BY id DESC LIMIT 5', ['', $e['email'], '', $e['phone'], $e['id']]);
         $prevId = DB::val('SELECT MAX(id) FROM enquiries WHERE id < ?', [$e['id']]);
         $nextId = DB::val('SELECT MIN(id) FROM enquiries WHERE id > ?', [$e['id']]);
         return $this->render('enquiries/show', compact('e', 'notes', 'history', 'users', 'others', 'prevId', 'nextId') + ['title' => $e['code'] . ' — ' . $e['full_name'], 'canEdit' => Auth::can('enquiries', 'edit')]);

@@ -32,7 +32,7 @@ $details = array_filter([
         <?= status_badge($e['status']) ?>
       </div>
       <div class="quick-actions">
-        <a class="btn btn-light" href="mailto:<?= e($e['email']) ?>?subject=<?= e(rawurlencode('Your Jawai safari: ' . $e['code'])) ?>&body=<?= e(rawurlencode("Dear $first,\n\n")) ?>"><?= icon('mail', 16) ?> Email</a>
+        <?php if ($e['email']): ?><a class="btn btn-light" href="mailto:<?= e($e['email']) ?>?subject=<?= e(rawurlencode('Your Jawai safari: ' . $e['code'])) ?>&body=<?= e(rawurlencode("Dear $first,\n\n")) ?>"><?= icon('mail', 16) ?> Email</a><?php endif; ?>
         <?php if ($wa): ?><a class="btn btn-whatsapp" href="https://wa.me/<?= e($wa) ?>?text=<?= e(rawurlencode("Hello $first, this is " . (Auth::user()['name'] ?? '') . ' from ' . setting('site_name') . ' regarding your enquiry ' . $e['code'] . '.')) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 16) ?> WhatsApp</a>
         <a class="btn btn-light" href="tel:<?= e(preg_replace('/[^\d+]/', '', $e['phone'])) ?>"><?= icon('phone', 16) ?> Call</a><?php endif; ?>
       </div>
@@ -86,7 +86,7 @@ $details = array_filter([
         <dt>IP</dt><dd><?= e($e['ip']) ?></dd>
       </dl>
       <?php if ($others): ?>
-      <h3 class="sub">Previous enquiries from this email</h3>
+      <h3 class="sub">Previous enquiries from this guest</h3>
       <ul class="plain-list"><?php foreach ($others as $o): ?><li><a href="<?= e(admin_url('enquiries/' . $o['id'])) ?>"><?= e($o['code']) ?></a> · <?= e(fmt_date($o['created_at'])) ?> · <?= status_badge($o['status']) ?></li><?php endforeach; ?></ul>
       <?php endif; ?>
     </section>

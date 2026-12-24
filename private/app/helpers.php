@@ -197,7 +197,7 @@ function picture(int|array|null $media, string $alt = '', array $attrs = [], str
 function brand_logo_url(string $size = 'sm'): string
 {
     $id = (int) setting('logo_image');
-    return $id && \App\Core\Media::find($id) ? media_url($id, $size) : '/assets/img/logo-full-' . ($size === 'sm' ? '120' : '320') . '.webp';
+    return $id && \App\Core\Media::find($id) ? \App\Core\Media::webpUrl($id, $size) : '/assets/img/logo-full-' . ($size === 'sm' ? '120' : '320') . '.webp';
 }
 
 function favicon_url(): string
@@ -212,7 +212,12 @@ function whatsapp_link(?string $message = null): string
     if ($num === '') {
         return '';
     }
-    return 'https://wa.me/' . $num . '?text=' . rawurlencode($message ?? (string) setting('whatsapp_message', ''));
+    if ($message === null) {
+        // Say which page the guest is on, so the team knows what they were reading.
+        $topic = (string) \App\Core\View::shared('waTopic', '');
+        $message = (string) setting('whatsapp_message', '') . ($topic !== '' ? "\n(I was reading: " . $topic . ')' : '');
+    }
+    return 'https://wa.me/' . $num . '?text=' . rawurlencode($message);
 }
 
 function tel_link(): string

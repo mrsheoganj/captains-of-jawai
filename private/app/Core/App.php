@@ -123,6 +123,8 @@ final class App
         $router->get('sitemap.xml', [SiteController::class, 'sitemap']);
         $router->get('robots.txt', [SiteController::class, 'robots']);
         $router->get('llms.txt', [SiteController::class, 'llms']);
+        $router->get('api/token', [ApiController::class, 'token']);
+        $router->post('api/click', [ApiController::class, 'click']);
         $router->post('api/enquiry', [ApiController::class, 'enquiry']);
         $router->post('api/contact', [ApiController::class, 'contact']);
         $router->post('api/review', [ApiController::class, 'review']);
@@ -462,6 +464,17 @@ When should I book a Jawai safari? | For December, January and holiday weekends,
                 }
             }
             @file_put_contents(STORAGE_PATH . '/.notify-also-v1', date('c'));
+        }
+        // 2.23.0: safari cards still said "Private or shared"; the starting price replaces "confirmed when you enquire".
+        if (!is_file(STORAGE_PATH . '/.enquiry-2230-v1')) {
+            if (!Settings::bool('vehicle_shared_enabled')) {
+                DB::q('UPDATE safaris SET group_size = REPLACE(group_size, ?, ?)', ['Private or shared 4x4 gypsy', 'Private open 4x4 gypsy']);
+            }
+            $details = (string) DB::val('SELECT svalue FROM settings WHERE skey = ?', ['booking_details']);
+            if (str_contains($details, 'Price | Per vehicle, confirmed when you enquire')) {
+                Settings::set('booking_details', str_replace('Price | Per vehicle, confirmed when you enquire', 'Price | From {price} per jeep, confirmed when you enquire', $details));
+            }
+            @file_put_contents(STORAGE_PATH . '/.enquiry-2230-v1', date('c'));
         }
         // 2.13.1: "Write a review" link in the footer (added once; the owner can move or remove it in Navigation menus).
         if (!is_file(STORAGE_PATH . '/.footer-review-v1')) {

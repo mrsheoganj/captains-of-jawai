@@ -45,6 +45,24 @@ final class SiteController
         return $p > 0 ? '₹' . number_format($p) : '';
     }
 
+    /** withPrice() for a list of "label | text" lines. */
+    public static function withPriceLines(array $lines): array
+    {
+        return array_map(self::withPrice(...), $lines);
+    }
+
+    /** Put one small "plan your safari" card partway through a guide (short guides already have the form just below). */
+    private static function withEnquiryCard(string $body): string
+    {
+        preg_match_all('/<h2[\s>]/i', $body, $m, PREG_OFFSET_CAPTURE);
+        $n = count($m[0]);
+        if ($n < 3) {
+            return $body;
+        }
+        $at = $m[0][$n > 3 ? 2 : 1][1];
+        return substr($body, 0, $at) . View::partial('site/partials/enquiry-card') . substr($body, $at);
+    }
+
     /**
      * Fill "{price}" (₹3,999) and "{price_each}" (the jeep price shared by six guests, rounded) in text.
      * Without a price, the "from {price} per jeep" phrase is dropped.
@@ -56,7 +74,7 @@ final class SiteController
         }
         $price = self::price();
         if ($price === '') {
-            $text = (string) preg_replace('/\s*(?:start(?:s)?\s+)?from \{price\} per jeep/u', '', $text);
+            $text = (string) preg_replace('/\s*(?:start(?:s)?\s+)?from \{price\} per jeep,?/iu', '', $text);
             $text = (string) preg_replace('/,?\s*a \{price\} jeep works out at about \{price_each\} each/u', '', $text);
         }
         $p = (int) preg_replace('/\D+/', '', (string) setting('price_from'));
@@ -198,6 +216,7 @@ final class SiteController
             $this->notFound();
         }
         $others = DB::all("SELECT * FROM safaris WHERE status = 'published' AND id <> ? ORDER BY sort_order LIMIT 3", [$item['id']]);
+        View::share('waTopic', (string) $item['title']);
         return $this->show('safari', compact('item', 'others'), [
             'title' => $item['meta_title'] ?: $item['title'],
             'raw_title' => (bool) $item['meta_title'],
@@ -377,8 +396,13 @@ final class SiteController
                 unset($rel);
             }
             if ($hub = DB::val("SELECT title FROM pages WHERE slug = 'jawai-travel-guides' AND status = 'published'")) {
-                array_splice($crumbs, count($crumbs) - 1, 0, [[$hub, '/jawai-travel-guides/']]);
+                array_splice($crumbs, count($crumbs) - 1, 0, [[trim(explode(':', (string) $hub)[0]), '/jawai-travel-guides/']]);
             }
+        }
+
+        if ($isArticle || $root === 'jawai') {
+            View::share('waTopic', (string) $item['title']);
+            $item['body'] = self::withEnquiryCard((string) $item['body']);
         }
 
         $schema = [];

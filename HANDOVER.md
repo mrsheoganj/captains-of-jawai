@@ -230,3 +230,13 @@ the next article ideas. Article titles are kept near 60 characters; older long t
 
 ### 2.22.0 - 2.21.0 changes reverted (owner request)
 The safari prices (4500/5000), Christmas offer banner, timing/meeting-point settings, crocodile in the modern animation and the "Jawai Safari" title/H1 changes from 2.21.0 were undone: code back to the 2.20.0 state, and a one-time upgrade (`.revert-2210-v1`) restored price_from 3999, the booking-type lines, hero title and the changed meta titles. All blogs (Parts 1-12) are kept.
+
+### 2.23.0 - Easier enquiries (owner request: "more proper touches and more enquiries")
+The owner explicitly asked for these UI changes.
+- **Homepage:** `hero-bar.php` under the slider shows the headline (the page's H1 when the slider text is off), "From {price} per jeep" and the buttons. Settings → Homepage: `quickbar_enabled`, `quickbar_text`.
+- **Forms:** email is optional when booking (phone is required); "Ask a question" needs an email **or** a phone. Guests without an email get no auto-reply. An expired form token is refreshed through `GET /api/token` and the form is sent again. The success box has "Continue on WhatsApp" with the reference.
+- **Short form:** `quick-enquiry.php` on articles, `/jawai/*` guides and safari pages (posts to `/api/enquiry`; booking type "Not decided yet" on articles). `enquiry-card.php` is inserted in guides with three or more H2s by `SiteController::withEnquiryCard()`.
+- **WhatsApp:** default messages add "(I was reading: <page>)" on guides and safari pages (`View::share('waTopic')`).
+- **Tracking:** taps on WhatsApp, call and email links go to `POST /api/click` → table `contact_clicks`, shown in `/pk-insights` with the forms sent.
+- **Speed:** the logo is served as WebP (`Media::webpUrl`); the uploaded PNG loaded about 1.4 MB on every page.
+- One-time upgrade `.enquiry-2230-v1`: "Private or shared" → "Private open" on safari cards (only while shared is off), and the old default price line in `booking_details`.

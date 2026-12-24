@@ -13,7 +13,8 @@ foreach (Settings::lines('stats') as $line) {
 }
 ?>
 <!-- 1. Full-width slider -->
-<section class="slider" data-hero aria-roledescription="carousel" aria-label="Jawai">
+<?php $bar = Settings::bool('quickbar_enabled'); ?>
+<section class="slider<?= $bar ? ' has-bar' : '' ?>" data-hero aria-roledescription="carousel" aria-label="Jawai">
   <div class="hero-slides">
     <?php
     // PC photos, with optional phone-only photos for the same slide position (art direction by screen width).
@@ -40,7 +41,7 @@ foreach (Settings::lines('stats') as $line) {
     <span class="kicker" data-anim="fade"><?= e(setting('hero_kicker')) ?></span>
     <h1 class="hero-title" data-anim="fade" style="--d:.15s"><?= e(setting('hero_title')) ?></h1>
     <p class="hero-sub" data-anim="fade" style="--d:.3s"><?= e(setting('hero_subtitle')) ?></p>
-    <?php else: ?>
+    <?php elseif (!$bar): ?>
     <h1 class="sr-only"><?= e(setting('hero_title')) ?></h1>
     <?php endif; ?>
     <?php if ($showButtons): ?>
@@ -61,6 +62,7 @@ foreach (Settings::lines('stats') as $line) {
   </div>
   <?php endif; ?>
 </section>
+<?php if ($bar): ?><?= View::partial('site/partials/hero-bar', ['h1' => !$showText]) ?><?php endif; ?>
 <a class="hero-cue" href="#expeditions" data-hero-cue aria-label="Scroll down to the safaris"><span></span><span></span></a>
 
 <!-- 4. Signature expeditions -->
@@ -151,7 +153,7 @@ if (Settings::bool('jawai_images_enabled')): ?>
 <!-- Booking -->
 <?php if (Settings::bool('booking_enabled')):
 $details = [];
-foreach (Settings::lines('booking_details') as $line) {
+foreach (\App\Controllers\SiteController::withPriceLines(Settings::lines('booking_details')) as $line) {
     [$k, $v] = array_pad(array_map('trim', explode('|', $line, 2)), 2, '');
     $details[] = [$k, $v];
 }

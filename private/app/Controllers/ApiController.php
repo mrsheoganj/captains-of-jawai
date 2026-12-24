@@ -11,6 +11,24 @@ use App\Core\Settings;
 /** Public form endpoints (AJAX, JSON responses; graceful non-JS fallback via redirect). */
 final class ApiController
 {
+    /** Booking type sent by the short enquiry form on articles, where no safari is chosen. */
+    public const UNDECIDED = 'Not decided yet';
+
+    /** A fresh form token, so a form left open longer than the session can still be sent. */
+    public function token(): never
+    {
+        header('Cache-Control: no-store, private');
+        json_out(['token' => Csrf::token()]);
+    }
+
+    /** Counts a tap on a WhatsApp, call or email link (shown in /pk-insights). */
+    public function click(): never
+    {
+        \App\Core\Insights::click(str_input('kind', 20), str_input('path', 250));
+        http_response_code(204);
+        exit;
+    }
+
     public function enquiry(): void
     {
         $this->guard();
@@ -21,8 +39,9 @@ final class ApiController
         if (mb_strlen($name) < 2) {
             $errors['full_name'] = 'Please tell us your name.';
         }
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $errors['email'] = 'Please enter a valid email address.';
+        // The phone / WhatsApp number is enough to reply; an email is optional, but must be valid if given.
+        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = 'Please check the email address, or leave it empty.';
         }
         if ($phone === '' || !preg_match('/^[+\d][\d\s().-]{5,}$/', $phone)) {
             $errors['phone'] = 'Please provide a valid phone / WhatsApp number with country code.';
@@ -30,6 +49,7 @@ final class ApiController
         // Booking type: one of the types in Settings → Enquiry Form, or a published safari's name.
         $allowed = array_merge(
             array_map(fn ($l) => trim(explode('|', $l, 2)[0]), Settings::lines('booking_types')),
+            [self::UNDECIDED],
             array_column(DB::all("SELECT title FROM safaris WHERE status = 'published'"), 'title')
         );
         $picked = array_merge([str_input('booking_type', 150)], (array) input('interests', []));
@@ -66,13 +86,20 @@ final class ApiController
         $errors = [];
         $name = str_input('full_name', 100);
         $email = strtolower(str_input('email', 150));
+        $phone = str_input('phone', 40);
         $message = str_input('message', 3000);
         $topic = str_input('topic', 80);
         if (mb_strlen($name) < 2) {
             $errors['full_name'] = 'Please tell us your name.';
         }
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $errors['email'] = 'Please enter a valid email address.';
+        // Either an email or a phone / WhatsApp number is enough to reply.
+        if ($email === '' && $phone === '') {
+            $errors['email'] = 'Please give an email or a phone / WhatsApp number so we can reply.';
+        } elseif ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = 'Please check the email address.';
+        }
+        if ($phone !== '' && !preg_match('/^[+\d][\d\s().-]{5,}$/', $phone)) {
+            $errors['phone'] = 'Please check the phone number.';
         }
         if (mb_strlen($message) < 5) {
             $errors['message'] = 'Please write a short message.';
@@ -82,7 +109,7 @@ final class ApiController
         }
         $id = $this->store([
             'type' => 'contact', 'full_name' => $name, 'email' => $email,
-            'phone' => str_input('phone', 40), 'country' => str_input('country', 80),
+            'phone' => $phone, 'country' => str_input('country', 80),
             'interests' => $topic, 'message' => $message,
         ]);
         $this->done($id, 'contact');
@@ -209,7 +236,7 @@ final class ApiController
             'bcc' => $journey ? emails_list(setting('notify_bcc')) : [],
             'reply_to' => $e['email'], 'reply_name' => $e['full_name'], 'context' => $type . '_admin',
         ]);
-        if (Settings::bool('autoreply_enabled')) {
+        if ($e['email'] && Settings::bool('autoreply_enabled')) {
             $gp = $journey ? 'tpl_guest' : 'tpl_contact_guest';
             Mailer::send([$e['email']], Mailer::fill((string) setting("{$gp}_subject"), $vars), Mailer::fill((string) setting("{$gp}_body"), $vars), [
                 'reply_to' => (string) setting('mail_reply_to'), 'context' => $type . '_guest',
@@ -255,6 +282,8 @@ final class ApiController
     private function done(int $id, string $type = ''): never
     {
         $code = $id ? DB::val('SELECT code FROM enquiries WHERE id = ?', [$id]) : 'COJ-' . date('Y') . '-0000';
+        // The saved message mentions an email; without an address the reply comes by phone or WhatsApp.
+        $message = str_input('email') !== '' ? (string) setting('form_success_message') : "We'll reply personally by phone or WhatsApp, usually within 12 hours.";
         $canDetach = function_exists('fastcgi_finish_request');
         if ($id && $type !== '' && !$canDetach) {
             self::notify($id, $type);
@@ -263,9 +292,9 @@ final class ApiController
             http_response_code(201);
             header('Content-Type: application/json; charset=utf-8');
             header('Cache-Control: no-store');
-            echo json_encode(['success' => true, 'code' => $code, 'title' => setting('form_success_title'), 'message' => setting('form_success_message')], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['success' => true, 'code' => $code, 'title' => setting('form_success_title'), 'message' => $message], JSON_UNESCAPED_UNICODE);
         } else {
-            flash('success', setting('form_success_title') . ' ' . setting('form_success_message') . ' Reference: ' . $code);
+            flash('success', setting('form_success_title') . ' ' . $message . ' Reference: ' . $code);
             $ref = $_SERVER['HTTP_REFERER'] ?? '/';
             header('Location: ' . (parse_url($ref, PHP_URL_HOST) === ($_SERVER['HTTP_HOST'] ?? null) ? $ref : '/'), true, 302);
         }

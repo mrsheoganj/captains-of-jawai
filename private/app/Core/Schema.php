@@ -86,6 +86,10 @@ final class Schema
                 'id' => 'pk', 'created_at' => 'datetime', 'ip' => 'short', 'visitor' => 'short', 'path' => 'str', 'referrer' => 'str',
                 'device' => 'short', 'browser' => 'short', 'os' => 'short', 'user_agent' => 'text', '_index' => ['created_at', 'ip'],
             ],
+            'contact_clicks' => [
+                'id' => 'pk', 'created_at' => 'datetime', 'ip' => 'short', 'visitor' => 'short', 'kind' => 'short', 'path' => 'str',
+                '_index' => ['created_at', 'ip'],
+            ],
             'ip_geo' => [
                 'ip' => 'pkstr', 'country' => 'short', 'region' => 'short', 'city' => 'short', 'org' => 'short', 'looked_up_at' => 'datetime',
             ],

@@ -66,7 +66,7 @@ final class SiteController
 
     /**
      * Fill "{price}" (₹3,999) and "{price_each}" (the jeep price shared by six guests, rounded) in text.
-     * Without a price, the "from {price} per jeep" phrase is dropped.
+     * Without a price, PriceText rewrites the sentences so that no amount is shown.
      */
     public static function withPrice(string $text): string
     {
@@ -75,8 +75,7 @@ final class SiteController
         }
         $price = self::price();
         if ($price === '') {
-            $text = (string) preg_replace('/\s*(?:start(?:s)?\s+)?from \{price\} per jeep,?/iu', '', $text);
-            $text = (string) preg_replace('/,?\s*a \{price\} jeep works out at about \{price_each\} each/u', '', $text);
+            return \App\Core\PriceText::without($text);
         }
         $p = (int) preg_replace('/\D+/', '', (string) setting('price_from'));
         $each = $p > 0 ? '₹' . number_format((int) (round($p / 6 / 10) * 10)) : '';
@@ -195,7 +194,7 @@ final class SiteController
             $out .= '- [' . $r['title'] . '](' . abs_url('/' . $r['slug'] . '/') . ')' . ($r['meta_description'] ? ': ' . $r['meta_description'] : '') . "\n";
         }
         $out .= "\n## More\n\n- [All safaris](" . abs_url('/safaris/') . ")\n- [FAQ](" . abs_url('/faq/') . ")\n- [Contact](" . abs_url('/contact/') . ")\n";
-        echo $out;
+        echo self::withPrice($out);
     }
 
     public function safaris(): string

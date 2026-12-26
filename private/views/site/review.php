@@ -12,7 +12,7 @@
       <?php endif; ?>
       <div class="aside-card aside-cta">
         <h3>Haven't been yet?</h3>
-        <p>Leopard safaris from <?= e(\App\Controllers\SiteController::price() ?: 'a single jeep') ?> per jeep, morning or evening.</p>
+        <p>Private leopard safaris<?php if ($from = \App\Controllers\SiteController::price()): ?> from <?= e($from) ?> per jeep<?php endif; ?>, morning or evening.</p>
         <a class="btn btn-primary btn-block" href="/book-a-safari/">Book a safari</a>
       </div>
     </div>

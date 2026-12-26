@@ -43,7 +43,7 @@ $link = function (array $change) use ($sort, $star): string {
     <p class="lead-muted center rv-none"><?= $star ? 'No reviews with this rating.' : 'No reviews yet. Be the first to share your Jawai safari.' ?></p>
     <?php endif; ?>
     <div class="aside-card aside-cta rv-book">
-      <div><h3>Planning a Jawai safari?</h3><p>Private 4x4 safaris from <?= e(\App\Controllers\SiteController::price() ?: 'a single jeep') ?> per jeep, morning or evening.</p></div>
+      <div><h3>Planning a Jawai safari?</h3><p>Private 4x4 safaris<?php if ($from = \App\Controllers\SiteController::price()): ?> from <?= e($from) ?> per jeep<?php endif; ?>, morning or evening.</p></div>
       <a class="btn btn-primary" href="/book-a-safari/">Book a safari</a>
     </div>
   </div>

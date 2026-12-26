@@ -257,3 +257,7 @@ The owner explicitly asked for these UI changes.
 - **Admin and CRM > Reviews:** add, edit, public reply, approve, hide, delete (managers), search, share links and QR code (`assets/img/review-qr.png`, points to the live `/write-a-review/`). "Testimonials" left the Content menu; it is the same table.
 - **Email:** `Reviews::notifyTeam()` goes to the booking recipients (plus CC/BCC) with Approve / Hide / Edit buttons. The links open `/review-approval/`, signed with `app_key`, valid 90 days. Opening the link changes nothing (mail scanners open links); the button on the page does. There is no reply-to, so a reply cannot send the approve link to the guest.
 - No star markup is sent to Google for our own reviews: Google does not show stars for reviews a business hosts about itself.
+
+### 2.26.0 - No prices on the website
+- The owner asked for no price anywhere. `price_from` is empty (default and live, marker `.no-price-v1`). Texts keep `{price}` / `{price_each}`; `PriceText::without()` rewrites those sentences at display time ("priced per jeep"). Structured data drops `priceRange` and the offer price.
+- Do not type amounts into new text: use `{price}` and check it reads well with an empty price. To show prices again, fill in Settings > Enquiry Form.

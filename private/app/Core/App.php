@@ -485,6 +485,11 @@ When should I book a Jawai safari? | For December, January and holiday weekends,
             }
             @file_put_contents(STORAGE_PATH . '/.notify-also-v1', date('c'));
         }
+        // 2.26.0: the owner asked for no prices anywhere on the website (once; a price entered later is kept).
+        if (!is_file(STORAGE_PATH . '/.no-price-v1')) {
+            Settings::set('price_from', '');
+            @file_put_contents(STORAGE_PATH . '/.no-price-v1', date('c'));
+        }
         // 2.25.0: "Guest reviews" link in the footer, before "Write a review" (added once).
         if (!is_file(STORAGE_PATH . '/.reviews-page-v1')) {
             if (!DB::val("SELECT id FROM menu_items WHERE url = '/reviews/'")) {

@@ -6,6 +6,7 @@ namespace App\Controllers;
 use App\Core\Csrf;
 use App\Core\DB;
 use App\Core\Mailer;
+use App\Core\Reviews;
 use App\Core\Settings;
 
 /** Public form endpoints (AJAX, JSON responses; graceful non-JS fallback via redirect). */
@@ -137,8 +138,11 @@ final class ApiController
         if (mb_strlen($name) < 2) {
             $errors['full_name'] = 'Please tell us your name.';
         }
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $errors['email'] = 'Please enter a valid email address (it is never shown).';
+        if (mb_strlen(str_input('origin', 80)) < 2) {
+            $errors['origin'] = 'Please tell us your city or country.';
+        }
+        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = 'Please check the email address, or leave it empty.';
         }
         if ($rating < 1 || $rating > 5) {
             $errors['rating'] = 'Please choose a star rating.';
@@ -155,19 +159,12 @@ final class ApiController
         $id = DB::insert('testimonials', [
             'author' => $name, 'origin' => str_input('origin', 80), 'quote' => $text, 'source' => 'Website',
             'rating' => $rating, 'email' => $email, 'visit' => str_input('visit', 60), 'ip' => client_ip(),
-            'status' => 'pending', 'sort_order' => 0, 'created_at' => now(),
+            'status' => 'pending', 'sort_order' => 0, 'created_at' => now(), 'updated_at' => now(),
         ]);
-        $team = emails_list(setting('notify_recipients')) ?: emails_list(setting('contact_email'));
-        if ($team) {
-            $body = "A guest has written a review. It is waiting for your approval and is not on the website yet.\n\n"
-                . "Name: $name\nStars: " . str_repeat('★', $rating) . " ($rating/5)\n"
-                . (str_input('origin', 80) !== '' ? 'From: ' . str_input('origin', 80) . "\n" : '')
-                . "Review: $text\n\nApprove or hide it in the CRM: " . abs_url('/pk-crm/reviews');
-            try {
-                Mailer::send($team, 'New guest review from ' . $name . ' (' . $rating . '★): awaiting approval', $body, ['reply_to' => $email, 'reply_name' => $name, 'context' => 'review']);
-            } catch (\Throwable $e) {
-                error_log('Review notification: ' . $e->getMessage());
-            }
+        try {
+            Reviews::notifyTeam((int) $id);
+        } catch (\Throwable $e) {
+            error_log('Review notification: ' . $e->getMessage());
         }
         $this->reviewDone();
     }

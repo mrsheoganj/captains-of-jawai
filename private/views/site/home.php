@@ -179,7 +179,7 @@ foreach (\App\Controllers\SiteController::withPriceLines(Settings::lines('bookin
 <?php endif; ?>
 
 <!-- Guest reviews (approved only) and the link to write one -->
-<?= View::partial('site/partials/reviews', ['testimonials' => $testimonials]) ?>
+<?= View::partial('site/partials/reviews', ['testimonials' => $testimonials, 'reviewStats' => $reviewStats]) ?>
 
 <!-- Gallery -->
 <?php if (Settings::bool('home_gallery_enabled') && $gallery): ?>

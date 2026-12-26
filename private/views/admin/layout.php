@@ -43,7 +43,7 @@ $exact = fn (string $p) => rtrim($path, '/') === rtrim(admin_url($p), '/') ? ' i
 
     <?php if (Auth::can('content')): ?>
     <span class="side-label">Content</span>
-    <?php foreach (Resources::all() as $key => $r): if ($r['area'] !== 'content') continue; ?>
+    <?php foreach (Resources::all() as $key => $r): if ($r['area'] !== 'content' || $key === 'testimonials') continue; /* reviews have their own page */ ?>
     <a class="<?= $active('content/' . $key) ?>" href="<?= e(admin_url('content/' . $key)) ?>"><?= icon($r['icon'], 18) ?> <?= e($r['label']) ?></a>
     <?php endforeach; ?>
     <a class="<?= $active('media') && !str_contains($path, '/media/find') ? ' is-active' : '' ?>" href="<?= e(admin_url('media')) ?>"><?= icon('image', 18) ?> Media library</a>

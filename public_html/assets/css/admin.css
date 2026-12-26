@@ -497,3 +497,13 @@ code { background: var(--subtle); padding: 1px 5px; border-radius: 4px; }
 .review-text { margin: 12px 0; line-height: 1.6; white-space: normal; }
 .review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .review-actions form { margin: 0; }
+
+.review-reply { margin: 0 0 12px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--subtle); border-radius: 0 8px 8px 0; }
+.review-share { padding: 0; margin-bottom: 16px; }
+.review-share summary { display: flex; align-items: center; gap: 8px; padding: 14px 18px; font-weight: 600; cursor: pointer; }
+.review-share-in { display: flex; flex-wrap: wrap; gap: 20px 32px; padding: 4px 18px 18px; }
+.review-share-in > div:first-child { flex: 1 1 340px; min-width: 0; }
+.copy-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.copy-row input { flex: 1 1 240px; min-width: 0; }
+.review-qr { display: grid; justify-items: center; gap: 8px; }
+.review-qr img { border: 1px solid var(--line-2); border-radius: 8px; image-rendering: pixelated; }

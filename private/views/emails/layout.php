@@ -12,6 +12,13 @@
     </td></tr>
     <tr><td style="height:4px;background:<?= e($accent) ?>"></td></tr>
     <tr><td style="padding:32px 28px 8px;font-size:15px;line-height:1.65;color:#2A2E33"><?= $body ?></td></tr>
+    <?php if (!empty($buttons)): ?>
+    <tr><td style="padding:16px 28px 20px">
+      <?php foreach ($buttons as [$label, $url, $color]): ?>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 10px"><tr><td align="center" bgcolor="<?= e($color) ?>" style="background:<?= e($color) ?>;border-radius:8px"><a href="<?= e($url) ?>" style="display:block;padding:15px 20px;font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none"><?= e($label) ?></a></td></tr></table>
+      <?php endforeach; ?>
+    </td></tr>
+    <?php endif; ?>
     <tr><td style="padding:24px 28px 30px;font-size:12px;line-height:1.6;color:#7A828A;border-top:1px solid #EFEAE0"><?= nl2br(e($footer)) ?></td></tr>
   </table>
 </td></tr>

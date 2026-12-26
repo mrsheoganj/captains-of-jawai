@@ -1,5 +1,5 @@
 <?php
-/** Light inner-page hero: title block on ivory + framed photo. Vars: $title, $kicker, $intro, $image (media id|null), $fallback, $crumbs */
+/** Light inner-page hero: title block on ivory + framed photo. Vars: $title, $kicker, $intro, $image (media id|null), $fallback, $crumbs, $noMedia (title block only) */
 use App\Core\View;
 
 $fallback ??= 'landscape1';
@@ -18,9 +18,11 @@ $fallback ??= 'landscape1';
       <?php if (!empty($intro)): ?><p class="lead-muted" data-anim="fade" style="--d:.45s"><?= e($intro) ?></p><?php endif; ?>
     </div>
   </div>
+  <?php if (empty($noMedia)): ?>
   <div class="container">
     <div class="page-hero-media" data-anim="reveal-img">
       <div class="page-hero-frame" data-parallax="0.12"><?= picture($image ?? null, '', ['sizes' => '(min-width: 1280px) 1240px, 100vw', 'loading' => 'eager', 'fetchpriority' => 'high'], $fallback) ?></div>
     </div>
   </div>
+  <?php endif; ?>
 </section>

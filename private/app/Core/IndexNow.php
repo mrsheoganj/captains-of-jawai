@@ -16,7 +16,7 @@ final class IndexNow
     /** Every public URL in the sitemap. */
     public static function allPaths(): array
     {
-        $paths = ['/', '/safaris/', '/gallery/', '/faq/', '/about/', '/contact/', '/book-a-safari/'];
+        $paths = ['/', '/safaris/', '/gallery/', '/faq/', '/about/', '/contact/', '/book-a-safari/', '/reviews/', '/write-a-review/'];
         foreach (DB::all("SELECT slug FROM safaris WHERE status = 'published'") as $r) {
             $paths[] = '/safaris/' . $r['slug'] . '/';
         }

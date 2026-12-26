@@ -225,12 +225,70 @@
     }
   }
 
-  /* ---------------- Testimonials ---------------- */
-  const quotes = $$('[data-quotes] .quote');
-  if (quotes.length > 1 && !reduced) {
-    let q = 0;
-    setInterval(() => { quotes[q].classList.remove('is-active'); q = (q + 1) % quotes.length; quotes[q].classList.add('is-active'); }, 8000);
+  /* ---------------- Guest reviews ---------------- */
+  // Long reviews are shortened with a "Read more" button.
+  const rvTexts = $$('[data-rv-text]');
+  const fitReviews = () => rvTexts.forEach((box) => {
+    const more = box.nextElementSibling;
+    if (box.classList.contains('is-open')) return;
+    more.hidden = box.scrollHeight <= box.clientHeight + 4;
+  });
+  if (rvTexts.length) {
+    fitReviews();
+    window.addEventListener('resize', fitReviews);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitReviews);
   }
+  $$('[data-rv-more]').forEach((b) => b.addEventListener('click', () => {
+    const open = b.previousElementSibling.classList.toggle('is-open');
+    b.textContent = open ? 'Show less' : 'Read more';
+    b.setAttribute('aria-expanded', String(open));
+  }));
+
+  // Slider: swipe, arrows, dots and arrow keys; moves by itself while on screen and not in use.
+  $$('[data-reviews]').forEach((box) => {
+    const track = $('[data-rv-track]', box); const cards = Array.from(track.children);
+    const controls = $('[data-rv-controls]', box); const dotsBox = $('[data-rv-dots]', box); const pauseBtn = $('[data-rv-pause]', box);
+    const seconds = +box.dataset.seconds || 0;
+    let stops = []; let timer = null; let visible = false; let busy = false; let paused = false;
+    const max = () => track.scrollWidth - track.clientWidth;
+    const current = () => stops.reduce((best, x, i) => (Math.abs(x - track.scrollLeft) < Math.abs(stops[best] - track.scrollLeft) ? i : best), 0);
+    const go = (i) => track.scrollTo({ left: stops[(i + stops.length) % stops.length], behavior: reduced ? 'auto' : 'smooth' });
+    const mark = () => { const c = current(); if (stops.length > 8) { dotsBox.textContent = (c + 1) + ' / ' + stops.length; return; } Array.from(dotsBox.children).forEach((d, i) => { if (i === c) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const play = () => { stop(); if (seconds && !reduced && !paused && !busy && visible && !document.hidden && stops.length > 1) timer = setInterval(() => go(current() + 1), seconds * 1000); };
+    const build = () => {
+      const end = max(); const first = cards[0].offsetLeft;
+      stops = [];
+      if (end > 4) for (const c of cards) { const x = Math.min(end, c.offsetLeft - first); if (!stops.length || x - stops[stops.length - 1] > 4) stops.push(x); }
+      controls.hidden = stops.length < 2;
+      pauseBtn.hidden = !seconds || reduced;
+      dotsBox.replaceChildren(...(stops.length > 8 ? [] : stops).map((_, i) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show review ' + (i + 1)); d.addEventListener('click', () => { go(i); play(); }); return d; }));
+      mark(); play();
+    };
+    $('[data-rv-prev]', box).addEventListener('click', () => { go(current() - 1); play(); });
+    $('[data-rv-next]', box).addEventListener('click', () => { go(current() + 1); play(); });
+    pauseBtn.addEventListener('click', () => { paused = !paused; pauseBtn.textContent = paused ? 'Play' : 'Pause'; play(); });
+    track.addEventListener('keydown', (e) => { if (e.target !== track || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return; e.preventDefault(); go(current() + (e.key === 'ArrowRight' ? 1 : -1)); });
+    let raf = 0; track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
+    const hold = (on) => () => { busy = on; play(); };
+    box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(true)(); });
+    box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold(false)(); });
+    track.addEventListener('touchstart', hold(true), { passive: true });
+    ['touchend', 'touchcancel'].forEach((ev) => track.addEventListener(ev, hold(false), { passive: true }));
+    track.addEventListener('focusin', () => { if (track.matches(':focus-visible') || track.querySelector(':focus-visible')) hold(true)(); });
+    track.addEventListener('focusout', hold(false));
+    // Someone reading an opened review should not have it slide away.
+    $$('[data-rv-more]', track).forEach((b) => b.addEventListener('click', () => { if (!paused) pauseBtn.click(); }));
+    document.addEventListener('visibilitychange', play);
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; play(); }, { threshold: .35 }).observe(box);
+    let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+    build();
+  });
+
+  // Star rating: say what the chosen number means.
+  $$('.star-input input').forEach((i) => i.addEventListener('change', () => {
+    const w = $('[data-star-word]', i.closest('.field')); if (w) w.textContent = ['', 'Poor', 'Below average', 'Good', 'Very good', 'Excellent'][+i.value] + ' (' + i.value + ' out of 5)';
+  }));
 
   /* ---------------- Scroll reveals (auto-staggered) ---------------- */
   // Stagger siblings: cards in a grid, items in a list, etc.
@@ -368,7 +426,7 @@
           ok.hidden = false;
           ok.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
         }
-        if (window.gtag) window.gtag('event', 'generate_lead', { form: form.action });
+        if (window.gtag && !form.action.endsWith('/api/review')) window.gtag('event', 'generate_lead', { form: form.action });
         return;
       }
       const first = showErrors(form, data);

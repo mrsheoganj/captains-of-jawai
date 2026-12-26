@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Core\DB;
 use App\Core\Media;
+use App\Core\Reviews;
 use App\Core\Settings;
 use App\Core\View;
 
@@ -90,7 +91,8 @@ final class SiteController
     public function home(): string
     {
         $safaris = $this->published('safaris');
-        $testimonials = DB::all("SELECT * FROM testimonials WHERE status = 'published' ORDER BY sort_order, id DESC");
+        $testimonials = DB::all("SELECT * FROM testimonials WHERE status = 'published' ORDER BY sort_order, created_at DESC, id DESC LIMIT 12");
+        $reviewStats = Reviews::stats();
         $heroIds = array_filter(array_map('intval', explode(',', (string) setting('hero_images'))));
         // "Before you come": the Jawai overview plus each guide page, in reading order, with short labels.
         $labels = ['jawai' => 'Jawai at a glance'] + \App\Core\JawaiGuide::MENU;
@@ -124,7 +126,7 @@ final class SiteController
         $heroSlides = array_column($heroSlides, null, 'id');
 
         $faqs = DB::all("SELECT question, answer FROM faqs WHERE status = 'published' ORDER BY CASE WHEN category = 'Planning' THEN 0 ELSE 1 END, sort_order, id LIMIT " . max(3, min(10, (int) setting('home_faq_count'))));
-        return $this->show('home', compact('safaris', 'testimonials', 'heroIds', 'heroMobile', 'heroSlides', 'guide', 'gallery', 'faqs'), [
+        return $this->show('home', compact('safaris', 'testimonials', 'reviewStats', 'heroIds', 'heroMobile', 'heroSlides', 'guide', 'gallery', 'faqs'), [
             'title' => setting('seo_home_title'),
             'raw_title' => true,
             'description' => setting('seo_home_description'),
@@ -298,15 +300,38 @@ final class SiteController
         ]);
     }
 
-    /** /write-a-review/: guests send a review; it is shown only after approval in the admin or CRM. */
+    /** /reviews/: every approved review, with the average, a star filter and sorting. */
+    public function reviews(): string
+    {
+        $stats = Reviews::stats();
+        $star = (int) input('stars', 0);
+        $star = $star >= 1 && $star <= 5 ? $star : 0;
+        $sort = in_array($s = str_input('sort', 10), ['highest', 'lowest'], true) ? $s : 'newest';
+        // Reviews without stars come last when sorting by rating.
+        $order = ['newest' => '', 'highest' => 'COALESCE(rating, 0) DESC, ', 'lowest' => 'COALESCE(rating, 6), '][$sort] . 'created_at DESC, id DESC';
+        $where = "status = 'published'" . ($star ? " AND rating = $star" : '');
+        $found = (int) DB::val("SELECT COUNT(*) FROM testimonials WHERE $where");
+        $pages = max(1, (int) ceil($found / 12));
+        $page = max(1, min($pages, (int) input('page', 1)));
+        $reviews = DB::all("SELECT * FROM testimonials WHERE $where ORDER BY $order LIMIT 12 OFFSET " . (($page - 1) * 12));
+        return $this->show('reviews', compact('reviews', 'stats', 'sort', 'star', 'page', 'pages', 'found'), [
+            'title' => 'Guest Reviews | Captains of Jawai Safari',
+            'raw_title' => true,
+            'description' => 'Read what guests say about their Jawai leopard safari with Captains of Jawai in Bera, Rajasthan, and share your own safari review.',
+            'breadcrumbs' => [['Guest reviews', '/reviews/']],
+            'noindex' => $star > 0 || $sort !== 'newest' || $page > 1,
+        ]);
+    }
+
+    /** /write-a-review/: guests send a review; it is shown only after approval in the email, the admin or the CRM. */
     public function writeReview(): string
     {
-        $reviews = DB::all("SELECT * FROM testimonials WHERE status = 'published' ORDER BY id DESC LIMIT 4");
+        $reviews = DB::all("SELECT * FROM testimonials WHERE status = 'published' ORDER BY created_at DESC, id DESC LIMIT 3");
         return $this->show('review', ['reviews' => $reviews], [
             'title' => 'Write a Review | Captains of Jawai Safari',
             'raw_title' => true,
             'description' => 'Been on a Jawai safari with Captains of Jawai? Share your experience: write a review of your leopard safari in Jawai, Rajasthan.',
-            'breadcrumbs' => [['Write a review', '/write-a-review/']],
+            'breadcrumbs' => [['Guest reviews', '/reviews/'], ['Write a review', '/write-a-review/']],
         ]);
     }
 
@@ -470,7 +495,7 @@ final class SiteController
         header('Content-Type: application/xml; charset=utf-8');
         $latest = (string) (DB::val("SELECT MAX(updated_at) FROM safaris WHERE status = 'published'") ?: date('Y-m-d'));
         $urls = [['/', $latest, '1.0', null]];
-        foreach (['/safaris/' => '0.9', '/book-a-safari/' => '0.9', '/gallery/' => '0.6', '/faq/' => '0.7', '/about/' => '0.6', '/contact/' => '0.6'] as $p => $prio) {
+        foreach (['/safaris/' => '0.9', '/book-a-safari/' => '0.9', '/gallery/' => '0.6', '/faq/' => '0.7', '/about/' => '0.6', '/contact/' => '0.6', '/reviews/' => '0.6', '/write-a-review/' => '0.4'] as $p => $prio) {
             $urls[] = [$p, $latest, $prio, null];
         }
         foreach (DB::all("SELECT slug, title, updated_at, image_id FROM safaris WHERE status = 'published'") as $r) {

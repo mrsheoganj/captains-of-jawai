@@ -86,6 +86,18 @@ final class App
             return;
         }
 
+        // Approve or hide a review from the signed link in the email (no sign-in; not tracked or indexed).
+        if ($path === '/review-approval' || $path === '/review-approval/') {
+            header('X-Frame-Options: DENY');
+            header('Cache-Control: no-store, private');
+            header('X-Robots-Tag: noindex, nofollow');
+            header('Referrer-Policy: no-referrer');
+            $router->get('review-approval', [\App\Controllers\ReviewApprovalController::class, 'show']);
+            $router->post('review-approval', [\App\Controllers\ReviewApprovalController::class, 'act']);
+            $router->dispatch($method, $path);
+            return;
+        }
+
         // Public site ------------------------------------------------------
         self::applyRedirects($path);
         Insights::track($path);
@@ -130,7 +142,7 @@ final class App
         $router->post('api/review', [ApiController::class, 'review']);
         $router->get('write-a-review', [SiteController::class, 'writeReview']);
         $router->get('review', fn () => redirect('/write-a-review/', 301));
-        $router->get('reviews', fn () => redirect('/write-a-review/', 301));
+        $router->get('reviews', [SiteController::class, 'reviews']);
         $router->get('install', fn () => redirect('/'));
         $router->get('{path:.+}', [SiteController::class, 'page']);
 
@@ -156,6 +168,10 @@ final class App
         $r->post("$a/enquiries/{id:\d+}/note", [Admin\EnquiryController::class, 'note']);
         $r->post("$a/enquiries/{id:\d+}/delete", [Admin\EnquiryController::class, 'delete']);
         $r->get("$a/reviews", [Admin\ReviewController::class, 'index']);
+        $r->get("$a/reviews/new", [Admin\ReviewController::class, 'create']);
+        $r->post("$a/reviews/new", [Admin\ReviewController::class, 'store']);
+        $r->get("$a/reviews/{id:\d+}/edit", [Admin\ReviewController::class, 'edit']);
+        $r->post("$a/reviews/{id:\d+}/edit", [Admin\ReviewController::class, 'update']);
         $r->post("$a/reviews/{id:\d+}/{action}", [Admin\ReviewController::class, 'act']);
     }
 
@@ -178,6 +194,10 @@ final class App
         $r->post("$a/enquiries/{id:\d+}/delete", [Admin\EnquiryController::class, 'delete']);
 
         $r->get("$a/reviews", [Admin\ReviewController::class, 'index']);
+        $r->get("$a/reviews/new", [Admin\ReviewController::class, 'create']);
+        $r->post("$a/reviews/new", [Admin\ReviewController::class, 'store']);
+        $r->get("$a/reviews/{id:\d+}/edit", [Admin\ReviewController::class, 'edit']);
+        $r->post("$a/reviews/{id:\d+}/edit", [Admin\ReviewController::class, 'update']);
         $r->post("$a/reviews/{id:\d+}/{action}", [Admin\ReviewController::class, 'act']);
 
         $r->get("$a/content/{res}", [Admin\ContentController::class, 'index']);
@@ -464,6 +484,18 @@ When should I book a Jawai safari? | For December, January and holiday weekends,
                 }
             }
             @file_put_contents(STORAGE_PATH . '/.notify-also-v1', date('c'));
+        }
+        // 2.25.0: "Guest reviews" link in the footer, before "Write a review" (added once).
+        if (!is_file(STORAGE_PATH . '/.reviews-page-v1')) {
+            if (!DB::val("SELECT id FROM menu_items WHERE url = '/reviews/'")) {
+                $w = DB::one("SELECT location, sort_order FROM menu_items WHERE url IN ('/review/', '/write-a-review/') AND location LIKE 'footer%'");
+                $loc = $w['location'] ?? 'footer2';
+                $sort = $w ? (int) $w['sort_order'] : 1 + (int) DB::val('SELECT MAX(sort_order) FROM menu_items WHERE location = ?', [$loc]);
+                DB::q('UPDATE menu_items SET sort_order = sort_order + 1 WHERE location = ? AND sort_order >= ?', [$loc, $sort]);
+                DB::insert('menu_items', ['location' => $loc, 'label' => 'Guest reviews', 'url' => '/reviews/', 'parent_id' => null, 'sort_order' => $sort, 'is_active' => 1, 'new_tab' => 0]);
+            }
+            DB::q("UPDATE menu_items SET url = '/write-a-review/' WHERE url = '/review/'");
+            @file_put_contents(STORAGE_PATH . '/.reviews-page-v1', date('c'));
         }
         // 2.24.0: longer versions of the most searched guides, plus corrections (Ranakpur hours, no shared jeeps).
         if (!is_file(STORAGE_PATH . '/.articles-more-v1')) {

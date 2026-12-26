@@ -12,7 +12,7 @@ final class Mailer
     public static array $lastDebug = [];
 
     /**
-     * @param array{cc?:array,bcc?:array,reply_to?:string,reply_name?:string,context?:string,overrides?:array} $opts
+     * @param array{cc?:array,bcc?:array,reply_to?:string,reply_name?:string,context?:string,overrides?:array,buttons?:array<array{0:string,1:string,2:string}>} $opts
      * @return true|string true on success, error message otherwise
      */
     public static function send(array $to, string $subject, string $textBody, array $opts = []): bool|string
@@ -85,8 +85,9 @@ final class Mailer
             }
             $mail->Subject = $subject;
             $mail->isHTML(true);
-            $mail->Body = self::html($subject, $textBody);
-            $mail->AltBody = $textBody . "\n\n--\n" . Settings::get('email_footer');
+            $buttons = $opts['buttons'] ?? [];
+            $mail->Body = self::html($subject, $textBody, $buttons);
+            $mail->AltBody = $textBody . implode('', array_map(fn ($b) => "\n\n$b[0]: $b[1]", $buttons)) . "\n\n--\n" . Settings::get('email_footer');
             $mail->send();
             self::log($to, $subject, 'sent', '', $context);
             return true;
@@ -99,7 +100,7 @@ final class Mailer
     }
 
     /** Branded HTML wrapper around a plain-text message (links auto-linked). */
-    public static function html(string $title, string $text): string
+    public static function html(string $title, string $text, array $buttons = []): string
     {
         $accent = (string) Settings::get('color_accent');
         $body = nl2br(e($text));
@@ -107,6 +108,7 @@ final class Mailer
         return View::partial('emails/layout', [
             'title' => $title,
             'body' => $body,
+            'buttons' => $buttons,
             'accent' => $accent,
             // A PNG with the whole logo inside a dark circle: every email app shows PNG, and nothing gets cropped.
             'logo' => abs_url('/assets/img/email-logo.png'),

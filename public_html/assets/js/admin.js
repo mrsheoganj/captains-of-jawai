@@ -349,4 +349,11 @@
     start.disabled = false;
     const a = document.createElement('a'); a.href = location.pathname.replace(/\/find$/, ''); a.className = 'btn btn-light btn-sm mt-sm'; a.textContent = 'Open the media library →'; prog.appendChild(a);
   });
+
+  /* Copy buttons */
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const label = b.querySelector('span') || b;
+    try { await navigator.clipboard.writeText(b.dataset.copy); label.textContent = 'Copied'; } catch (e) { const i = b.parentElement.querySelector('input'); if (i) i.select(); return; }
+    setTimeout(() => { label.textContent = 'Copy'; }, 1500);
+  }));
 })();
